@@ -1,10 +1,10 @@
 package acme.labs.application.usecases;
 
-import acme.labs.adapters.edge.out.kafka.KafkaEventPublisher;
+import acme.labs.adapters.edge.outbound.kafka.KafkaEventPublisher;
 import acme.labs.domain.edge.in.ClickEventSupplier;
 import acme.labs.domain.edge.in.MessageDeliveryUseCase;
-import java.time.Duration;
-import java.time.Instant;
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
@@ -15,22 +15,16 @@ public class MessageDeliveryService implements MessageDeliveryUseCase {
 
     private final KafkaEventPublisher publisher;
     private final ClickEventSupplier clickEventSupplier;
+    private final ScheduledExecutorService scheduler;
 
     public void publishMessages() {
-        Instant start = Instant.now();
-        Duration limit = Duration.ofSeconds(30);
+        clickEventSupplier.sampleOfProductAddedToCartEvent(10).forEach(publisher::publish);
+        clickEventSupplier.sampleOfProductViewedEvent(10).forEach(publisher::publish);
+    }
 
-        while (Duration.between(start, Instant.now()).compareTo(limit) < 0) {
-            var iter = clickEventSupplier.sampleOfProductAddedToCartEvent(10);
-            iter.forEach(publisher::publish);
-            var iter2 = clickEventSupplier.sampleOfProductViewedEvent(10);
-            iter2.forEach(publisher::publish);
-            try {
-                TimeUnit.MILLISECONDS.sleep(100);
-            } catch (InterruptedException e) {
-                Thread.currentThread().interrupt();
-                break;
-            }
-        }
+    public void publishMessagesForNSeconds(int seconds) {
+        ScheduledFuture<?> task = scheduler.scheduleAtFixedRate(
+            this::publishMessages, 0, 100, TimeUnit.MILLISECONDS);
+        scheduler.schedule(() -> task.cancel(false), seconds, TimeUnit.SECONDS);
     }
 }

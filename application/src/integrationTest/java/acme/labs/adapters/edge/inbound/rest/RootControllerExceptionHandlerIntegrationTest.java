@@ -2,7 +2,7 @@
  * Copyright 2026 [CopyrightOwner]
  */
 
-package acme.labs.adapters.edge.in.rest;
+package acme.labs.adapters.edge.inbound.rest;
 
 import static org.mockito.BDDMockito.given;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.get;

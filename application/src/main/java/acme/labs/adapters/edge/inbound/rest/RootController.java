@@ -1,11 +1,8 @@
 /*
  * Copyright 2026 [CopyrightOwner]
  */
-package acme.labs.adapters.edge.in.rest;
+package acme.labs.adapters.edge.inbound.rest;
 
-import acme.labs.application.usecases.MessageDeliveryService;
-import lombok.NonNull;
-import lombok.RequiredArgsConstructor;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -13,21 +10,17 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 /**
- * This controller triggers the publishing of fake click events.
+ * The default implementation of this controller merely returns Http:200 responses to GET requests.
  */
 @RestController
-@RequestMapping("/publish")
-@RequiredArgsConstructor
-public class MessageDeliveryController {
-
-    private final MessageDeliveryService messageDeliveryService;
+@RequestMapping("/")
+public class RootController {
 
     /*
      * The root path
      */
     @GetMapping(value = "", produces = MediaType.APPLICATION_JSON_VALUE)
-    public ResponseEntity<@NonNull String> publish() {
-        messageDeliveryService.publishMessages();
+    public ResponseEntity<String> getHome() {
         return ResponseEntity.ok().build();
     }
 }

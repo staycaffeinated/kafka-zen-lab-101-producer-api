@@ -2,10 +2,9 @@
  * Copyright 2026 [CopyrightOwner]
  */
 
-package acme.labs.adapters.edge.in.rest;
+package acme.labs.adapters.edge.inbound.rest;
 
 import static org.assertj.core.api.Assertions.assertThat;
-import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;

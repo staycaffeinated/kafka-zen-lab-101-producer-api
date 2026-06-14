@@ -1,4 +1,4 @@
-package acme.labs.adapters.edge.in.suppliers;
+package acme.labs.adapters.edge.inbound.suppliers;
 
 import acme.labs.domain.edge.in.ClickEventSupplier;
 import acme.labs.domain.events.ProductAddedToCartEvent;
@@ -7,11 +7,11 @@ import acme.labs.domain.model.Context;
 import acme.labs.domain.model.Product;
 import java.io.Serializable;
 import java.math.BigDecimal;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
-import java.util.stream.IntStream;
+import java.util.function.Supplier;
+import java.util.stream.Stream;
 import lombok.extern.slf4j.Slf4j;
 import net.datafaker.Faker;
 import org.springframework.stereotype.Component;
@@ -40,20 +40,16 @@ public class ProductClickEventSupplier implements ClickEventSupplier {
 
     @Override
     public Iterable<ProductViewedEvent> sampleOfProductViewedEvent(int count) {
-        List<ProductViewedEvent> events = new ArrayList<>();
-        IntStream.range(0, count).forEach(i -> {
-            events.add(productViewedEvent());
-        });
-        return events;
+        return sample(count, this::productViewedEvent);
     }
 
     @Override
     public Iterable<ProductAddedToCartEvent> sampleOfProductAddedToCartEvent(int count) {
-        List<ProductAddedToCartEvent> events = new ArrayList<>();
-        IntStream.range(0, count).forEach(i -> {
-            events.add(productAddedToCartEvent());
-        });
-        return events;
+        return sample(count, this::productAddedToCartEvent);
+    }
+
+    private <T> List<T> sample(int count, Supplier<T> factory) {
+        return Stream.generate(factory).limit(Math.max(count, 0)).toList();
     }
 
     private String getProductId() {
