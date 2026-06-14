@@ -2,11 +2,10 @@ package acme.labs.adapters.edge.outbound.kafka;
 
 import acme.labs.domain.edge.out.ProductEventPublisher;
 import acme.labs.domain.edge.out.TopicRouter;
+import acme.labs.domain.events.ClickEvent;
 import acme.labs.domain.events.ProductAddedToCartEvent;
 import acme.labs.domain.events.ProductViewedEvent;
-import java.util.concurrent.CompletableFuture;
 import lombok.extern.slf4j.Slf4j;
-import org.springframework.kafka.support.SendResult;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.json.JsonMapper;
 
@@ -26,23 +25,26 @@ public class KafkaEventPublisher implements ProductEventPublisher {
 
     @Override
     public void publish(ProductViewedEvent event) {
-        String topic = topicRouter.route(event.getEventType());
-        CompletableFuture<SendResult<String, String>> future =
-                messageProducer.send(topic, event.getPartitionKey(), jsonMapper.writeValueAsString(event));
-        future.thenAccept(result ->
-                log.info("Event published to topic: {} with offset: {}", topic, result.getRecordMetadata().offset()));
+        doPublish(event);
     }
 
+    @Override
     public void publish(ProductAddedToCartEvent event) {
-        String topic = topicRouter.route(event.getEventType());
-        CompletableFuture<SendResult<String, String>> future =
-                messageProducer.send(topic, event.getPartitionKey(), jsonMapper.writeValueAsString(event));
-        future.thenAccept(result ->
-                log.info("Event published to topic: {} with offset: {}", topic, result.getRecordMetadata().offset()));
+        doPublish(event);
     }
 
     @Override
     public void publishBatch(Iterable<ProductViewedEvent> events) {
-        messageProducer.sendBatch(events);
+        events.forEach(this::publish);
+    }
+
+    private void doPublish(ClickEvent event) {
+        String topic = topicRouter.route(event.getEventType());
+        messageProducer
+                .send(topic, event.getPartitionKey(), jsonMapper.writeValueAsString(event))
+                .thenAccept(result -> log.info(
+                        "Event published to topic: {} with offset: {}",
+                        topic,
+                        result.getRecordMetadata().offset()));
     }
 }

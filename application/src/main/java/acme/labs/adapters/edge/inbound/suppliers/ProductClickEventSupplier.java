@@ -7,6 +7,7 @@ import acme.labs.domain.model.Context;
 import acme.labs.domain.model.Product;
 import java.io.Serializable;
 import java.math.BigDecimal;
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -24,17 +25,33 @@ public class ProductClickEventSupplier implements ClickEventSupplier {
 
     @Override
     public ProductAddedToCartEvent productAddedToCartEvent() {
+        String userId = shortUUID();
         return ProductAddedToCartEvent.builder()
                 .productId(getProductId())
                 .metadata(getMetadata())
+                .eventType("cart.item.added")
+                .correlationId("request-" + shortUUID())
+                .partitionKey("user_" + userId)
+                .eventId("event-" + shortUUID())
+                .sessionId("session-" + shortUUID())
+                .timestamp(getTimestamp())
+                .userId("usr-" + userId)
                 .build();
     }
 
     @Override
     public ProductViewedEvent productViewedEvent() {
+        String userId = shortUUID();
         return ProductViewedEvent.builder()
                 .product(getProduct())
                 .context(getContext())
+                .eventType("product.viewed")
+                .correlationId("request-" + shortUUID())
+                .partitionKey("user_" + userId)
+                .eventId("event-" + shortUUID())
+                .sessionId("session-" + shortUUID())
+                .timestamp(getTimestamp())
+                .userId("usr-" + userId)
                 .build();
     }
 
@@ -87,5 +104,9 @@ public class ProductClickEventSupplier implements ClickEventSupplier {
 
     private String shortUUID() {
         return UUID.randomUUID().toString().substring(0, 8);
+    }
+
+    private String getTimestamp() {
+        return LocalDateTime.now().toString();
     }
 }

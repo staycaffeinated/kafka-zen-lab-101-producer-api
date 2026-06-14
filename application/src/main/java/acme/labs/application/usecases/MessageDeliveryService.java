@@ -23,8 +23,7 @@ public class MessageDeliveryService implements MessageDeliveryUseCase {
     }
 
     public void publishMessagesForNSeconds(int seconds) {
-        ScheduledFuture<?> task = scheduler.scheduleAtFixedRate(
-            this::publishMessages, 0, 100, TimeUnit.MILLISECONDS);
+        ScheduledFuture<?> task = scheduler.scheduleAtFixedRate(this::publishMessages, 0, 100, TimeUnit.MILLISECONDS);
         scheduler.schedule(() -> task.cancel(false), seconds, TimeUnit.SECONDS);
     }
 }
