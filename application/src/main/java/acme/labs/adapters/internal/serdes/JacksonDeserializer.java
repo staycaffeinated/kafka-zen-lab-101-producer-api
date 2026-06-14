@@ -1,4 +1,4 @@
-package acme.labs.serdes;
+package acme.labs.adapters.internal.serdes;
 
 import jakarta.annotation.Nonnull;
 import jakarta.annotation.Nullable;

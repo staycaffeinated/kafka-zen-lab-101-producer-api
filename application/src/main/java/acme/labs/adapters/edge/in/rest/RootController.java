@@ -1,7 +1,7 @@
 /*
  * Copyright 2026 [CopyrightOwner]
  */
-package acme.labs.endpoints.home.api;
+package acme.labs.adapters.edge.in.rest;
 
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;

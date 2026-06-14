@@ -1,4 +1,4 @@
-package acme.labs.topology;
+package acme.labs.adapters.internal.topology;
 
 import java.util.List;
 
@@ -14,14 +14,13 @@ import java.util.List;
 public class Schema {
 
     public static List<String> allTopics() {
-        return List.of(Topics.ITEM_CREATED, Topics.ITEM_VALIDATED, Topics.ITEM_DLQ);
+        return List.of(Topics.CLICK_EVENT_RECEIVED, Topics.CLICK_EVENT_DLQ);
     }
 
     // These are the topics used by the application.
     public static class Topics {
-        public static final String ITEM_CREATED = "example-app.items.created";
-        public static final String ITEM_VALIDATED = "example-app.items.validated";
-        public static final String ITEM_DLQ = "example-app.items.dlq";
+        public static final String CLICK_EVENT_RECEIVED = "acme.ecommerce.dev.traffic-simulator.click-event.received";
+        public static final String CLICK_EVENT_DLQ = "acme.ecommerce.dev.traffic-simulator.click-event.received.dlq";
 
         private Topics() {
             // sealed

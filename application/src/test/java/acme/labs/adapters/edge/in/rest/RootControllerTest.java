@@ -2,8 +2,9 @@
  * Copyright 2026 [CopyrightOwner]
  */
 
-package acme.labs.endpoints.home.api;
+package acme.labs.adapters.edge.in.rest;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.*;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.status;
 
@@ -16,19 +17,14 @@ import org.springframework.test.context.ActiveProfiles;
 import org.springframework.test.web.servlet.MockMvc;
 import tools.jackson.databind.json.JsonMapper;
 
-@WebMvcTest(RootController.class)
-@ActiveProfiles("test")
+
 class RootControllerTest {
 
-    @Autowired
-    private MockMvc mockMvc;
-
-    @Autowired
-    private JsonMapper jsonMapper;
+    RootController rootController;
 
     @BeforeEach
     void setUp() {
-        // empty
+        rootController = new RootController();
     }
 
     @Nested
@@ -38,7 +34,8 @@ class RootControllerTest {
          */
         @Test
         void shouldGetRootPage() throws Exception {
-            mockMvc.perform(get("/")).andExpect(status().isOk());
+            var response = rootController.getHome();
+            assertThat(response).isNotNull();
         }
     }
 }

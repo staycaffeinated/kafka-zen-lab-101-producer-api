@@ -1,4 +1,4 @@
-package acme.labs.topology;
+package acme.labs.adapters.internal.topology;
 
 import jakarta.annotation.PostConstruct;
 import java.util.List;
