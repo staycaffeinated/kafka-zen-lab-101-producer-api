@@ -1,13 +1,18 @@
 package acme.labs.adapters.edge.in.suppliers;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
-
-import static org.assertj.core.api.Assertions.assertThat;
 
 class ProductClickEventSupplierTest {
 
     ProductClickEventSupplier supplier = new ProductClickEventSupplier();
+
+    @Test
+    void smokeTest() {
+        supplier.sampleOfProductViewedEvent(20).forEach(System.out::println);
+    }
 
     @Nested
     class ProductViewedEventUseCases {
@@ -41,7 +46,6 @@ class ProductClickEventSupplierTest {
         }
     }
 
-
     @Nested
     class ProductAddedToCartEventUseCases {
         @Test
@@ -72,7 +76,5 @@ class ProductClickEventSupplierTest {
             assertThat(events).isNotNull();
             assertThat(events).isEmpty();
         }
-
     }
-
 }

@@ -5,10 +5,6 @@ import acme.labs.domain.events.ProductAddedToCartEvent;
 import acme.labs.domain.events.ProductViewedEvent;
 import acme.labs.domain.model.Context;
 import acme.labs.domain.model.Product;
-import lombok.extern.slf4j.Slf4j;
-import net.datafaker.Faker;
-import org.springframework.stereotype.Component;
-
 import java.io.Serializable;
 import java.math.BigDecimal;
 import java.util.ArrayList;
@@ -16,13 +12,15 @@ import java.util.List;
 import java.util.Map;
 import java.util.UUID;
 import java.util.stream.IntStream;
+import lombok.extern.slf4j.Slf4j;
+import net.datafaker.Faker;
+import org.springframework.stereotype.Component;
 
 @Component
 @Slf4j
 public class ProductClickEventSupplier implements ClickEventSupplier {
 
     public static final Faker faker = new Faker();
-
 
     @Override
     public ProductAddedToCartEvent productAddedToCartEvent() {
@@ -73,7 +71,9 @@ public class ProductClickEventSupplier implements ClickEventSupplier {
                 .category(faker.commerce().department())
                 .subCategory(faker.commerce().material() + "Goods")
                 .brand(faker.commerce().brand())
-                .priceCents(new BigDecimal(faker.commerce().price()))
+                .sku(shortUUID())
+                .slug(shortUUID())
+                .price(new BigDecimal(faker.commerce().price()))
                 .priceCurrency("USD")
                 .imageUrl("example.com/image/" + shortUUID() + ".jpg")
                 .build();

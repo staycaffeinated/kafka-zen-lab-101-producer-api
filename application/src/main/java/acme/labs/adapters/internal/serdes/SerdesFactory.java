@@ -5,11 +5,9 @@ import acme.labs.domain.events.ProductAddedToCartEvent;
 import acme.labs.domain.events.ProductViewedEvent;
 import jakarta.annotation.Nonnull;
 import java.util.Objects;
-
 import org.apache.kafka.common.serialization.Serde;
 import org.apache.kafka.common.serialization.Serdes;
 import org.springframework.stereotype.Component;
-import tools.jackson.databind.ObjectMapper;
 import tools.jackson.databind.json.JsonMapper;
 
 /**
@@ -37,14 +35,16 @@ public class SerdesFactory {
 
     public Serde<ProductViewedEvent> ProductViewedEvent() {
         JacksonSerializer<ProductViewedEvent> jsonSerializer = new JacksonSerializer<>(jsonMapper);
-        JacksonDeserializer<ProductViewedEvent> jsonDeserialize = new JacksonDeserializer<>(ProductViewedEvent.class, jsonMapper);
+        JacksonDeserializer<ProductViewedEvent> jsonDeserialize =
+                new JacksonDeserializer<>(ProductViewedEvent.class, jsonMapper);
 
         return Serdes.serdeFrom(jsonSerializer, jsonDeserialize);
     }
 
     public Serde<ProductAddedToCartEvent> ProductAddedToCartEvent() {
         JacksonSerializer<ProductAddedToCartEvent> jsonSerializer = new JacksonSerializer<>(jsonMapper);
-        JacksonDeserializer<ProductAddedToCartEvent> jsonDeserialize = new JacksonDeserializer<>(ProductAddedToCartEvent.class, jsonMapper);
+        JacksonDeserializer<ProductAddedToCartEvent> jsonDeserialize =
+                new JacksonDeserializer<>(ProductAddedToCartEvent.class, jsonMapper);
 
         return Serdes.serdeFrom(jsonSerializer, jsonDeserialize);
     }

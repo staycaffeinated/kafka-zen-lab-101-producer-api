@@ -2,12 +2,9 @@ package acme.labs.domain.events;
 
 import acme.labs.domain.model.Context;
 import acme.labs.domain.model.Product;
-import lombok.Builder;
 import lombok.Getter;
-import lombok.NoArgsConstructor;
 import lombok.RequiredArgsConstructor;
 import lombok.experimental.SuperBuilder;
-
 
 /**
  * Builds an event that, in JSON, looks like this:
@@ -45,14 +42,17 @@ import lombok.experimental.SuperBuilder;
  * }
  * </code>
  */
-
 @Getter
 @SuperBuilder
 @RequiredArgsConstructor
-public class ProductViewedEvent extends ClickEvent{
+public class ProductViewedEvent extends ClickEvent {
 
     private Product product;
     private Context context;
+
+    public String toString() {
+        return super.toString() + ", product: " + product + ", context: " + context;
+    }
 }
 
 /*

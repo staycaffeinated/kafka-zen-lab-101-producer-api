@@ -1,11 +1,9 @@
 package acme.labs.domain.events;
 
-import lombok.Builder;
-import lombok.Getter;
-import lombok.experimental.SuperBuilder;
-
 import java.io.Serializable;
 import java.util.Map;
+import lombok.Getter;
+import lombok.experimental.SuperBuilder;
 
 /**
  * Builds an event that, in JSON, looks like this:
@@ -27,4 +25,3 @@ public class ProductAddedToCartEvent extends ClickEvent {
     private String productId;
     private Map<String, Serializable> metadata;
 }
-
