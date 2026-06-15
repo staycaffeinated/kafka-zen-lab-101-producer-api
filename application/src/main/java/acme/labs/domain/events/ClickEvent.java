@@ -31,4 +31,14 @@ public class ClickEvent {
 
     // for example, "user_88329",
     private String partitionKey;
+
+    public String toString() {
+        return "ClickEvent: eventId: '" + eventId + "'" + ", eventType: '"
+                + eventType + "'" + ", timestamp: '"
+                + timestamp + "'" + ", userId: '"
+                + userId + "'" + ", sessionId: '"
+                + sessionId + "'" + ", correlationId: '"
+                + correlationId + "'" + ", partitionKey: '"
+                + partitionKey + "'";
+    }
 }

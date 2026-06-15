@@ -2,8 +2,8 @@ package acme.labs.adapters.edge.outbound.kafka;
 
 import acme.labs.domain.edge.out.MessageProducer;
 import java.util.concurrent.CompletableFuture;
-import lombok.NonNull;
 import lombok.RequiredArgsConstructor;
+import org.jspecify.annotations.NonNull;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.kafka.support.SendResult;
 import org.springframework.stereotype.Component;

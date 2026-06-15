@@ -25,7 +25,7 @@ class RootControllerTest {
          * Ensure the root controller handles GET requests
          */
         @Test
-        void shouldGetRootPage() throws Exception {
+        void shouldGetRootPage() {
             var response = rootController.getHome();
             assertThat(response).isNotNull();
         }

@@ -22,21 +22,18 @@ class ProductClickEventSupplierTest {
         @Test
         void shouldGenerateValidSampleOfProductViewedEvent() {
             var events = supplier.sampleOfProductViewedEvent(10);
-            assertThat(events).isNotNull();
-            assertThat(events).hasSize(10);
+            assertThat(events).isNotNull().hasSize(10);
         }
 
         @Test
         void shouldGenerateValidSampleOfProductViewedEventWithZero() {
             var events = supplier.sampleOfProductViewedEvent(0);
-            assertThat(events).isNotNull();
             assertThat(events).isEmpty();
         }
 
         @Test
         void shouldGenerateValidSampleOfProductViewedEventWithNegative() {
             var events = supplier.sampleOfProductViewedEvent(-1);
-            assertThat(events).isNotNull();
             assertThat(events).isEmpty();
         }
     }
@@ -54,21 +51,18 @@ class ProductClickEventSupplierTest {
         @Test
         void shouldGenerateValidSampleOfProductAddedToCartEvent() {
             var events = supplier.sampleOfProductAddedToCartEvent(3);
-            assertThat(events).isNotNull();
-            assertThat(events).hasSize(3);
+            assertThat(events).isNotNull().hasSize(3);
         }
 
         @Test
         void shouldGenerateValidSampleOfProductAddedToCartEventWithZero() {
             var events = supplier.sampleOfProductAddedToCartEvent(0);
-            assertThat(events).isNotNull();
             assertThat(events).isEmpty();
         }
 
         @Test
         void shouldGenerateValidSampleOfProductAddedToCartEventWithNegative() {
             var events = supplier.sampleOfProductAddedToCartEvent(-1);
-            assertThat(events).isNotNull();
             assertThat(events).isEmpty();
         }
     }

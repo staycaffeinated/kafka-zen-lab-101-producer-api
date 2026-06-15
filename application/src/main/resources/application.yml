@@ -64,8 +64,8 @@ spring:
           new_generator_mappings: false
 
   datasource:
-    username: root
-    password: secret
+    username: ${DB_USERNAME:root}
+    password: ${DB_PASSWORD:secret}
     driver-class-name: org.h2.Driver
     url: jdbc:h2:mem:kafka-lab-001-producer-api;DATABASE_TO_UPPER=false
     # -------------------------------------------------------------------------------------------
