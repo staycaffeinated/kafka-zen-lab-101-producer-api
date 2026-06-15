@@ -7,8 +7,15 @@ import org.springframework.context.annotation.Configuration;
 
 @Configuration
 public class ExecutorConfig {
+
+    private final int threadPoolSize;
+
+    public ExecutorConfig(ApplicationProperties properties) {
+        this.threadPoolSize = properties.executor().threadPoolSize();
+    }
+
     @Bean(destroyMethod = "shutdownNow")
     public ScheduledExecutorService executorService() {
-        return Executors.newScheduledThreadPool(5);
+        return Executors.newScheduledThreadPool(threadPoolSize);
     }
 }

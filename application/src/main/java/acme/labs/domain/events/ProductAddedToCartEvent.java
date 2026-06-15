@@ -20,7 +20,7 @@ import lombok.experimental.SuperBuilder;
  */
 @Getter
 @SuperBuilder
-public class ProductAddedToCartEvent extends ClickEvent {
+public final class ProductAddedToCartEvent extends ClickEvent {
 
     private String productId;
     private Map<String, Serializable> metadata;

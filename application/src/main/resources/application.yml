@@ -1,12 +1,12 @@
 # -------------------------------------------------------------------------------------------------------
 # Custom properties (not part of Spring)
-# These property names (and values, of course) can be changed to your liking.
 # -------------------------------------------------------------------------------------------------------
 application:
   default-page-limit: 25
-  kafka:
-    producer:
-      transactional-id: "${spring.application.name}-tx-producer"
+  cors:
+    allowed-origins: "http://*.localhost"
+  executor:
+    thread-pool-size: 5
 
 # -------------------------------------------------------------------------------------------------------
 # Spring properties
@@ -48,7 +48,6 @@ spring:
   application:
     name: kafka-lab-001-producer-api
 
-  # Modify these as desired.
   jackson:
     date-format: "yyyy-MM-dd HH:mm:ss"
     serialization:
@@ -56,51 +55,18 @@ spring:
     deserialization:
       fail_on_unknown_properties: false
 
-  jpa:
-    show-sql: true
-    properties:
-      hibernate:
-        id:
-          new_generator_mappings: false
-
-  datasource:
-    username: ${DB_USERNAME:root}
-    password: ${DB_PASSWORD:secret}
-    driver-class-name: org.h2.Driver
-    url: jdbc:h2:mem:kafka-lab-001-producer-api;DATABASE_TO_UPPER=false
-    # -------------------------------------------------------------------------------------------
-    # Hikari connection pool properties. See: https://github.com/brettwooldridge/HikariCP
-    # -------------------------------------------------------------------------------------------
-    hikari:
-      connection-timeout: "2000"
-      maximum-pool-size: 20
-      minimum-idle: 2
-      pool-name: "springboot-hikari-cp"
-      max-lifetime: 1000000
-      data-source-properties:
-        cachePrepStmts: true
-        # Size of the prepared statement cache
-        prepStmtCacheSize: 250
-        # Maximum length of a statement the driver will cache
-        prepStmtCacheSqlLimit: 2048
-        useServerPrepStmts: true
-        useLocalSessionState: true
-        rewriteBatchStatements: true
-        cacheResultsSetMetadata: true
-        cacheServerConfiguration: true
-        elideSetAutoCommits: true
-        maintainTimeStats: false
-
-
   # -------------------------------------------------------------------------------------------
   # Kafka
   # -------------------------------------------------------------------------------------------
   kafka:
     bootstrap-servers: "localhost:9092"
+    admin:
+      client-id: topic-manager
     producer:
       bootstrap-servers: "${spring.kafka.bootstrap-servers}"
       key-serializer: "org.apache.kafka.common.serialization.StringSerializer"
       value-serializer: "org.apache.kafka.common.serialization.StringSerializer"
+      transaction-id-prefix: "${spring.application.name}-tx-producer"
       properties:
         acks: "all"
         retries: 10

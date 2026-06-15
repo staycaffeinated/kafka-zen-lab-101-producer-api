@@ -30,6 +30,12 @@ import tools.jackson.databind.node.ObjectNode;
 @ControllerAdvice
 public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
 
+    private final JsonMapper jsonMapper;
+
+    public GlobalExceptionHandler(JsonMapper jsonMapper) {
+        this.jsonMapper = jsonMapper;
+    }
+
     @ExceptionHandler(UnprocessableEntityException.class)
     public ResponseEntity<ProblemDetail> handleUnprocessableRequestException(UnprocessableEntityException exception) {
         return problemDescription("The request cannot be processed", exception);
@@ -47,7 +53,6 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         Set<ConstraintViolation<?>> constraintViolations = exception.getConstraintViolations();
         ProblemDetail problemDetail = ProblemDetail.forStatus(HttpStatus.BAD_REQUEST);
 
-        JsonMapper jsonMapper = new JsonMapper();
         ArrayNode jsonArray = jsonMapper.createArrayNode();
 
         for (final var constraint : constraintViolations) {

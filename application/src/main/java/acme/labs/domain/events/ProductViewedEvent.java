@@ -45,7 +45,7 @@ import lombok.experimental.SuperBuilder;
 @Getter
 @SuperBuilder
 @RequiredArgsConstructor
-public class ProductViewedEvent extends ClickEvent {
+public final class ProductViewedEvent extends ClickEvent {
 
     private Product product;
     private Context context;

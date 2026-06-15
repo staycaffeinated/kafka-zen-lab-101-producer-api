@@ -1,5 +1,7 @@
 package acme.labs.adapters.edge.outbound.kafka;
 
+import acme.labs.adapters.internal.topology.Schema;
+import acme.labs.domain.edge.out.MessageProducer;
 import acme.labs.domain.edge.out.ProductEventPublisher;
 import acme.labs.domain.edge.out.TopicRouter;
 import acme.labs.domain.events.ClickEvent;
@@ -14,10 +16,10 @@ import tools.jackson.databind.json.JsonMapper;
 public class KafkaEventPublisher implements ProductEventPublisher {
 
     private final TopicRouter topicRouter;
-    private final ProductMessageProducer messageProducer;
+    private final MessageProducer messageProducer;
     private final JsonMapper jsonMapper;
 
-    public KafkaEventPublisher(TopicRouter topicRouter, ProductMessageProducer messageProducer, JsonMapper jsonMapper) {
+    public KafkaEventPublisher(TopicRouter topicRouter, MessageProducer messageProducer, JsonMapper jsonMapper) {
         this.topicRouter = topicRouter;
         this.messageProducer = messageProducer;
         this.jsonMapper = jsonMapper;
@@ -42,9 +44,14 @@ public class KafkaEventPublisher implements ProductEventPublisher {
         String topic = topicRouter.route(event.getEventType());
         messageProducer
                 .send(topic, event.getPartitionKey(), jsonMapper.writeValueAsString(event))
-                .thenAccept(result -> log.info(
-                        "Event published to topic: {} with offset: {}",
-                        topic,
-                        result.getRecordMetadata().offset()));
+                .thenAccept(v -> log.info("Event published to topic: {}", topic))
+                .exceptionally(ex -> {
+                    log.error("Failed to publish event to topic {}: {}", topic, ex.getMessage(), ex);
+                    messageProducer.send(
+                            Schema.Topics.CLICK_EVENT_DLQ,
+                            event.getPartitionKey(),
+                            jsonMapper.writeValueAsString(event));
+                    return null;
+                });
     }
 }

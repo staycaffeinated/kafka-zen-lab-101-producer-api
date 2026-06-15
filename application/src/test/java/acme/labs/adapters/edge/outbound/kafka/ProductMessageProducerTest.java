@@ -22,8 +22,14 @@ class ProductMessageProducerTest {
     KafkaTemplate<@NotNull String, @NotNull String> mockKafkaTemplate;
 
     @BeforeEach
+    @SuppressWarnings("unchecked")
     void setUp() {
-        when(mockKafkaTemplate.send(any(), any(), any())).thenReturn(CompletableFuture.completedFuture(null));
+        var mockSendResult = mock(org.springframework.kafka.support.SendResult.class);
+        var mockMetadata = mock(org.apache.kafka.clients.producer.RecordMetadata.class);
+        when(mockSendResult.getRecordMetadata()).thenReturn(mockMetadata);
+        when(mockMetadata.partition()).thenReturn(0);
+        when(mockMetadata.offset()).thenReturn(0L);
+        when(mockKafkaTemplate.send(any(), any(), any())).thenReturn(CompletableFuture.completedFuture(mockSendResult));
         producerUnderTest = new ProductMessageProducer(mockKafkaTemplate);
     }
 

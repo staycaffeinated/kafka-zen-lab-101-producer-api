@@ -7,7 +7,7 @@ import acme.labs.domain.model.Context;
 import acme.labs.domain.model.Product;
 import java.io.Serializable;
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.List;
 import java.util.Map;
 import java.util.UUID;
@@ -21,7 +21,7 @@ import org.springframework.stereotype.Component;
 @Slf4j
 public class ProductClickEventSupplier implements ClickEventSupplier {
 
-    public static final Faker faker = new Faker();
+    private final Faker faker = new Faker();
 
     @Override
     public ProductAddedToCartEvent productAddedToCartEvent() {
@@ -56,12 +56,12 @@ public class ProductClickEventSupplier implements ClickEventSupplier {
     }
 
     @Override
-    public Iterable<ProductViewedEvent> sampleOfProductViewedEvent(int count) {
+    public List<ProductViewedEvent> sampleOfProductViewedEvent(int count) {
         return sample(count, this::productViewedEvent);
     }
 
     @Override
-    public Iterable<ProductAddedToCartEvent> sampleOfProductAddedToCartEvent(int count) {
+    public List<ProductAddedToCartEvent> sampleOfProductAddedToCartEvent(int count) {
         return sample(count, this::productAddedToCartEvent);
     }
 
@@ -106,7 +106,7 @@ public class ProductClickEventSupplier implements ClickEventSupplier {
         return UUID.randomUUID().toString().substring(0, 8);
     }
 
-    private String getTimestamp() {
-        return LocalDateTime.now().toString();
+    private Instant getTimestamp() {
+        return Instant.now();
     }
 }

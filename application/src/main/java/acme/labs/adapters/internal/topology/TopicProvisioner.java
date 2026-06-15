@@ -2,9 +2,14 @@ package acme.labs.adapters.internal.topology;
 
 import jakarta.annotation.PostConstruct;
 import java.util.List;
+import java.util.concurrent.ExecutionException;
+import java.util.concurrent.TimeUnit;
+import java.util.concurrent.TimeoutException;
 import lombok.extern.slf4j.Slf4j;
 import org.apache.kafka.clients.admin.AdminClient;
+import org.apache.kafka.clients.admin.CreateTopicsResult;
 import org.apache.kafka.clients.admin.NewTopic;
+import org.apache.kafka.common.errors.TopicExistsException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.kafka.core.KafkaAdmin;
 import org.springframework.stereotype.Component;
@@ -34,7 +39,21 @@ public class TopicProvisioner {
                     .map(topic -> new NewTopic(topic, 4, (short) 1))
                     .toList();
 
-            client.createTopics(standardTopics);
+            CreateTopicsResult result = client.createTopics(standardTopics);
+            result.values()
+                    .forEach((topicName, future) -> future.whenComplete((v, ex) -> {
+                        if (ex instanceof TopicExistsException) {
+                            log.debug("Topic already exists: {}", topicName);
+                        } else if (ex != null) {
+                            log.error("Failed to create topic {}: {}", topicName, ex.getMessage());
+                        } else {
+                            log.info("Topic created: {}", topicName);
+                        }
+                    }));
+            result.all().get(10, TimeUnit.SECONDS);
+        } catch (ExecutionException | InterruptedException | TimeoutException e) {
+            log.warn("Topic provisioning did not complete within timeout: {}", e.getMessage());
+            Thread.currentThread().interrupt();
         }
     }
 }

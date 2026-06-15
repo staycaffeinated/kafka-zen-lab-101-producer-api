@@ -5,7 +5,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import acme.labs.domain.model.Context;
 import acme.labs.domain.model.Product;
 import java.math.BigDecimal;
-import java.time.LocalDateTime;
+import java.time.Instant;
 import java.util.UUID;
 import org.junit.jupiter.api.Test;
 
@@ -68,7 +68,7 @@ class ProductViewedEventTest {
         return UUID.randomUUID().toString().substring(0, 8);
     }
 
-    private static String getTimestamp() {
-        return LocalDateTime.now().toString();
+    private static Instant getTimestamp() {
+        return Instant.now();
     }
 }

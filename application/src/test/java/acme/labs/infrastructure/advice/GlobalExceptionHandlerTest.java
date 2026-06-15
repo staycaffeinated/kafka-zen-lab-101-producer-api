@@ -42,7 +42,10 @@ import org.springframework.web.method.annotation.MethodArgumentTypeMismatchExcep
  */
 class GlobalExceptionHandlerTest {
 
-    private final GlobalExceptionHandler exceptionHandlerUnderTest = new GlobalExceptionHandler();
+    private final tools.jackson.databind.json.JsonMapper jsonMapper =
+            tools.jackson.databind.json.JsonMapper.builder().build();
+
+    private final GlobalExceptionHandler exceptionHandlerUnderTest = new GlobalExceptionHandler(jsonMapper);
 
     /**
      * Test the condition the server raised an EntityNotFoundException
