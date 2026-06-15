@@ -17,7 +17,7 @@ import org.springframework.kafka.core.KafkaAdmin;
 /**
  * Configure any Kafka topics. This class is not necessary
  * if you don't want auto-created kafka topics.
- *
+ * <p></p>
  * References:
  * https://docs.spring.io/spring-kafka/reference/kafka/configuring-topics.html
  * https://www.confluent.io/blog/how-choose-number-topics-partitions-kafka-cluster/
@@ -25,7 +25,7 @@ import org.springframework.kafka.core.KafkaAdmin;
  */
 @Configuration
 @EnableKafka
-public class KafkaTopicsConfiguration {
+public class KafkaAdminConfiguration {
 
     @Value("${spring.kafka.bootstrap-servers}")
     private List<String> bootstrapServers;
