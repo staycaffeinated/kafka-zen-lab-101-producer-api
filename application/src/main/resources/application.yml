@@ -66,7 +66,6 @@ spring:
       bootstrap-servers: "${spring.kafka.bootstrap-servers}"
       key-serializer: "org.apache.kafka.common.serialization.StringSerializer"
       value-serializer: "org.apache.kafka.common.serialization.StringSerializer"
-      # transaction-id-prefix: "${spring.application.name}-tx-producer"
       properties:
         acks: "1"
         retries: 3
