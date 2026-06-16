@@ -1,4 +1,4 @@
-package acme.labs.domain.edge.in;
+package acme.labs.domain.edge.inbound;
 
 public interface MessageDeliveryUseCase {
     void publishMessages();

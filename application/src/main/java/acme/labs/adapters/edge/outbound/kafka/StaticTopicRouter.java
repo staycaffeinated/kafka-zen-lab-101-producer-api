@@ -1,7 +1,7 @@
 package acme.labs.adapters.edge.outbound.kafka;
 
 import acme.labs.adapters.internal.topology.Schema;
-import acme.labs.domain.edge.out.TopicRouter;
+import acme.labs.domain.edge.outbound.TopicRouter;
 import org.springframework.stereotype.Component;
 
 @Component

@@ -1,6 +1,6 @@
 package acme.labs.adapters.edge.inbound.suppliers;
 
-import acme.labs.domain.edge.in.ClickEventSupplier;
+import acme.labs.domain.edge.inbound.ClickEventSupplier;
 import acme.labs.domain.events.ProductAddedToCartEvent;
 import acme.labs.domain.events.ProductViewedEvent;
 import acme.labs.domain.model.Context;

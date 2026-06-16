@@ -14,7 +14,13 @@ version='0.0.1'
 // --------------------------------------------------------------------------------
 // Dependencies
 // --------------------------------------------------------------------------------
+configurations {
+    mockitoAgent
+}
+
 dependencies {
+    mockitoAgent("org.mockito:mockito-core") { transitive = false }
+
     annotationProcessor libs.spring.boot.config.processor
 
     developmentOnly libs.spring.devtools
@@ -22,11 +28,8 @@ dependencies {
     implementation libs.spring.boot.autoconfigure
     implementation libs.spring.boot.starter.actuator
     implementation libs.spring.boot.starter.web
-    implementation libs.spring.boot.starter.data.jpa
     implementation libs.spring.boot.starter.validation
     implementation libs.jakarta.persistence.api
-    implementation libs.spring.boot.starter.hateoas
-    implementation libs.rsql.jpa.spring.boot.starter
     implementation libs.jackson.core
     implementation libs.jackson.databind
     implementation libs.swagger.annotations
@@ -36,18 +39,11 @@ dependencies {
     implementation libs.jackson.datatype.jsr310
     implementation libs.datafaker
 
-    // Optional: This reports out-of-date property names
-    runtimeOnly libs.spring.boot.properties.migrator
-
-    runtimeOnly libs.h2
-
     testImplementation libs.assertJ
     testImplementation libs.datafaker
     testImplementation libs.spring.boot.starter.test
     testImplementation libs.junit.jupiter
     testImplementation libs.spring.boot.starter.webmvc.test
-    testImplementation libs.spring.boot.starter.data.jpa.test
-    testImplementation libs.spring.boot.starter.jdbc.test
     testImplementation libs.spring.boot.test.autoconfigure
     testImplementation libs.spring.kafka.test
     testImplementation libs.apache.kafka.streams.test.utils
@@ -56,7 +52,8 @@ dependencies {
     testImplementation libs.spring.boot.testcontainers
     testImplementation libs.spring.devtools
     testImplementation libs.testcontainers.jupiter
-            testImplementation libs.testcontainers.kafka
+    testImplementation libs.testcontainers.kafka
+
     testFixturesImplementation libs.jakarta.persistence.api
     testFixturesImplementation libs.datafaker
 }
@@ -92,6 +89,12 @@ sonar {
  * (i.e., there's no `src/integrationTest/` folder), simply
  * remove the dependency on `integrationTestCodeCoverageReport`.
  */
+tasks.withType(Test).configureEach {
+    doFirst {
+        jvmArgs "-javaagent:${configurations.mockitoAgent.asPath}"
+    }
+}
+
 tasks.named('check') {
     dependsOn tasks.named('integrationTestCodeCoverageReport')
     dependsOn tasks.named('testCodeCoverageReport')

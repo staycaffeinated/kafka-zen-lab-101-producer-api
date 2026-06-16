@@ -2,8 +2,9 @@ package acme.labs.adapters.edge.outbound.kafka;
 
 import static org.mockito.Mockito.*;
 
-import acme.labs.domain.edge.out.MessageProducer;
-import acme.labs.domain.edge.out.TopicRouter;
+import acme.labs.domain.edge.outbound.IWireProtocol;
+import acme.labs.domain.edge.outbound.TopicRouter;
+import acme.labs.domain.events.ClickEvent;
 import acme.labs.domain.events.ProductAddedToCartEvent;
 import acme.labs.domain.events.ProductViewedEvent;
 import java.util.List;
@@ -23,18 +24,18 @@ class KafkaEventPublisherTest {
     TopicRouter topicRouter;
 
     @MockitoBean
-    MessageProducer messageProducer;
+    IWireProtocol messageProducer;
 
     JsonMapper jsonMapper = JsonMapper.builder().build();
 
-    KafkaEventPublisher publisherUnderTest;
+    EventPublisherAdapter publisherUnderTest;
 
     @BeforeEach
     void setUp() {
         when(topicRouter.route(any())).thenReturn("fake-topic");
         when(messageProducer.send(any(), any(), any())).thenReturn(CompletableFuture.completedFuture(null));
 
-        publisherUnderTest = new KafkaEventPublisher(topicRouter, messageProducer, jsonMapper);
+        publisherUnderTest = new EventPublisherAdapter(topicRouter, messageProducer, jsonMapper);
     }
 
     @Nested
@@ -67,11 +68,11 @@ class KafkaEventPublisherTest {
         }
     }
 
-    private ProductViewedEvent getProductViewedEvent() {
+    private ClickEvent getProductViewedEvent() {
         return ProductViewedEvent.builder().build();
     }
 
-    private ProductAddedToCartEvent getProductAddedToCartEvent() {
+    private ClickEvent getProductAddedToCartEvent() {
         return ProductAddedToCartEvent.builder().build();
     }
 }

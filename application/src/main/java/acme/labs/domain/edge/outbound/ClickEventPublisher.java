@@ -1,13 +1,10 @@
 package acme.labs.domain.edge.outbound;
 
-import acme.labs.domain.events.ProductAddedToCartEvent;
-import acme.labs.domain.events.ProductViewedEvent;
+import acme.labs.domain.events.ClickEvent;
 
-public interface ProductEventPublisher {
+public interface ClickEventPublisher {
 
-    void publish(ProductViewedEvent event);
+    void publish(ClickEvent event);
 
-    void publish(ProductAddedToCartEvent event);
-
-    void publishBatch(Iterable<ProductViewedEvent> events);
+    void publishBatch(Iterable<ClickEvent> events);
 }

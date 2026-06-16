@@ -3,8 +3,8 @@ package acme.labs.application.usecases;
 import static org.mockito.Mockito.*;
 
 import acme.labs.adapters.edge.inbound.suppliers.ProductClickEventSupplier;
-import acme.labs.domain.edge.in.ClickEventSupplier;
-import acme.labs.domain.edge.out.ProductEventPublisher;
+import acme.labs.domain.edge.inbound.ClickEventSupplier;
+import acme.labs.domain.edge.outbound.ClickEventPublisher;
 import acme.labs.domain.events.ProductAddedToCartEvent;
 import acme.labs.domain.events.ProductViewedEvent;
 import java.util.concurrent.Executors;
@@ -21,7 +21,7 @@ class MessageDeliveryServiceTest {
     MessageDeliveryService serviceUnderTest;
 
     @MockitoBean
-    ProductEventPublisher mockPublisher;
+    ClickEventPublisher mockPublisher;
 
     ClickEventSupplier supplier = new ProductClickEventSupplier();
 

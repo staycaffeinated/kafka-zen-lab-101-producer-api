@@ -16,7 +16,7 @@ import org.springframework.test.context.junit.jupiter.SpringExtension;
 @ExtendWith(SpringExtension.class)
 class ProductMessageProducerTest {
 
-    ProductMessageProducer producerUnderTest;
+    KafkaWireProtocol producerUnderTest;
 
     @MockitoBean
     KafkaTemplate<@NotNull String, @NotNull String> mockKafkaTemplate;
@@ -30,7 +30,7 @@ class ProductMessageProducerTest {
         when(mockMetadata.partition()).thenReturn(0);
         when(mockMetadata.offset()).thenReturn(0L);
         when(mockKafkaTemplate.send(any(), any(), any())).thenReturn(CompletableFuture.completedFuture(mockSendResult));
-        producerUnderTest = new ProductMessageProducer(mockKafkaTemplate);
+        producerUnderTest = new KafkaWireProtocol(mockKafkaTemplate);
     }
 
     @Test

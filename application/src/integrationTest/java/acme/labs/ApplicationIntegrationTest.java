@@ -1,7 +1,7 @@
 /*
  * Copyright 2026 [CopyrightOwner]
  */
-package acme.labs.application;
+package acme.labs;
 
 import static org.assertj.core.api.Assertions.assertThat;
 

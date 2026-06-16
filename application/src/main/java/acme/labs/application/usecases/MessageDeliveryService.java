@@ -1,8 +1,8 @@
 package acme.labs.application.usecases;
 
-import acme.labs.domain.edge.in.ClickEventSupplier;
-import acme.labs.domain.edge.in.MessageDeliveryUseCase;
-import acme.labs.domain.edge.out.ProductEventPublisher;
+import acme.labs.domain.edge.inbound.ClickEventSupplier;
+import acme.labs.domain.edge.inbound.MessageDeliveryUseCase;
+import acme.labs.domain.edge.outbound.ClickEventPublisher;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
@@ -13,10 +13,11 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class MessageDeliveryService implements MessageDeliveryUseCase {
 
-    private final ProductEventPublisher publisher;
+    private final ClickEventPublisher publisher;
     private final ClickEventSupplier clickEventSupplier;
     private final ScheduledExecutorService scheduler;
 
+    // @Transactional("kafkaTransactionManager")
     public void publishMessages() {
         clickEventSupplier.sampleOfProductAddedToCartEvent(10).forEach(publisher::publish);
         clickEventSupplier.sampleOfProductViewedEvent(10).forEach(publisher::publish);
