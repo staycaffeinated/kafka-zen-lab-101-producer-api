@@ -7,8 +7,9 @@ import acme.labs.domain.edge.inbound.ClickEventSupplier;
 import acme.labs.domain.edge.outbound.ClickEventPublisher;
 import acme.labs.domain.events.ProductAddedToCartEvent;
 import acme.labs.domain.events.ProductViewedEvent;
-import java.util.concurrent.Executors;
+import java.util.concurrent.Callable;
 import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -26,7 +27,7 @@ class MessageDeliveryServiceTest {
     ClickEventSupplier supplier = new ProductClickEventSupplier();
 
     @MockitoBean
-    ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(1);
+    ScheduledExecutorService scheduler;
 
     @BeforeEach
     void setUp() {
@@ -44,5 +45,6 @@ class MessageDeliveryServiceTest {
     void shouldPublishMessagesForNSeconds() {
         serviceUnderTest.publishMessagesForNSeconds(10);
         verify(scheduler, times(1)).scheduleAtFixedRate(any(), anyLong(), anyLong(), any());
+        verify(scheduler, times(1)).schedule(any(Callable.class), eq(10L), eq(TimeUnit.SECONDS));
     }
 }

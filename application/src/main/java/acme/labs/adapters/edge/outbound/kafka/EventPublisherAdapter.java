@@ -1,6 +1,5 @@
 package acme.labs.adapters.edge.outbound.kafka;
 
-import acme.labs.adapters.internal.topology.Schema;
 import acme.labs.domain.edge.outbound.ClickEventPublisher;
 import acme.labs.domain.edge.outbound.IWireProtocol;
 import acme.labs.domain.edge.outbound.TopicRouter;
@@ -35,15 +34,23 @@ public class EventPublisherAdapter implements ClickEventPublisher {
 
     private void doPublish(ClickEvent event) {
         String topic = topicRouter.route(event.getEventType());
+        String payload = jsonMapper.writeValueAsString(event);
         messageProducer
-                .send(topic, event.getPartitionKey(), jsonMapper.writeValueAsString(event))
+                .send(topic, event.getPartitionKey(), payload)
                 .thenAccept(v -> log.info("Event published to topic: {}", topic))
                 .exceptionally(ex -> {
                     log.error("Failed to publish event to topic {}: {}", topic, ex.getMessage(), ex);
-                    messageProducer.send(
-                            Schema.Topics.CLICK_EVENT_DLQ,
-                            event.getPartitionKey(),
-                            jsonMapper.writeValueAsString(event));
+                    messageProducer
+                            .send(topicRouter.dlqTopic(), event.getPartitionKey(), payload)
+                            .whenComplete((v, dlqEx) -> {
+                                if (dlqEx != null) {
+                                    log.error(
+                                            "CRITICAL: DLQ write failed for event {}: {}",
+                                            event.getPartitionKey(),
+                                            dlqEx.getMessage(),
+                                            dlqEx);
+                                }
+                            });
                     return null;
                 });
     }

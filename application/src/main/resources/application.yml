@@ -67,7 +67,7 @@ spring:
       key-serializer: "org.apache.kafka.common.serialization.StringSerializer"
       value-serializer: "org.apache.kafka.common.serialization.StringSerializer"
       properties:
-        acks: "1"
+        acks: "all"
         retries: 3
         retry.backoff.ms: "1000"
 

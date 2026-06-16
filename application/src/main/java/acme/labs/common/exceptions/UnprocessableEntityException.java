@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 [CopyrightOwner]
+ * Copyright 2026 Acme Labs
  */
 package acme.labs.common.exceptions;
 

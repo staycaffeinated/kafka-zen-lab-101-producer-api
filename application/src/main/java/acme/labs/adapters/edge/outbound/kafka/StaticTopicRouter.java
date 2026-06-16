@@ -10,4 +10,9 @@ public class StaticTopicRouter implements TopicRouter {
     public String route(String eventType) {
         return Schema.Topics.CLICK_EVENT_RECEIVED;
     }
+
+    @Override
+    public String dlqTopic() {
+        return Schema.Topics.CLICK_EVENT_DLQ;
+    }
 }

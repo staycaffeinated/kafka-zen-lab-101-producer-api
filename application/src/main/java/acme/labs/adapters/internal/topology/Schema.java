@@ -27,15 +27,6 @@ public class Schema {
         }
     }
 
-    // These are the state stores used by the application.
-    public static class Stores {
-        public static final String ITEMS_STORE = "example-app.items.store";
-
-        private Stores() {
-            // sealed
-        }
-    }
-
     private Schema() {
         // sealed
     }

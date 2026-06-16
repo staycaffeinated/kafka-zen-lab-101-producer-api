@@ -107,6 +107,7 @@ class KafkaEventPublisherTest {
 
         @Test
         void shouldRouteToDeadLetterQueue_whenPublishFails() {
+            when(topicRouter.dlqTopic()).thenReturn(Schema.Topics.CLICK_EVENT_DLQ);
             when(messageProducer.send(any(), any(), any()))
                     .thenReturn(CompletableFuture.failedFuture(new RuntimeException("Kafka unavailable")))
                     .thenReturn(CompletableFuture.completedFuture(null));
@@ -118,6 +119,7 @@ class KafkaEventPublisherTest {
 
         @Test
         void shouldPreservePartitionKey_whenRoutingToDeadLetterQueue() {
+            when(topicRouter.dlqTopic()).thenReturn(Schema.Topics.CLICK_EVENT_DLQ);
             var event = getProductViewedEvent();
             when(messageProducer.send(any(), any(), any()))
                     .thenReturn(CompletableFuture.failedFuture(new RuntimeException("Kafka unavailable")))
@@ -135,6 +137,18 @@ class KafkaEventPublisherTest {
             publisherUnderTest.publish(getProductViewedEvent());
 
             verify(messageProducer, never()).send(eq(Schema.Topics.CLICK_EVENT_DLQ), any(), any());
+        }
+
+        @Test
+        void shouldNotThrow_whenDlqWriteAlsoFails() {
+            when(topicRouter.dlqTopic()).thenReturn(Schema.Topics.CLICK_EVENT_DLQ);
+            when(messageProducer.send(any(), any(), any()))
+                    .thenReturn(CompletableFuture.failedFuture(new RuntimeException("primary unavailable")))
+                    .thenReturn(CompletableFuture.failedFuture(new RuntimeException("dlq unavailable")));
+
+            publisherUnderTest.publish(getProductViewedEvent());
+
+            verify(messageProducer).send(eq(Schema.Topics.CLICK_EVENT_DLQ), any(), any());
         }
     }
 

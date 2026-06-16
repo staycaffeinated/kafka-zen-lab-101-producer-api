@@ -22,6 +22,7 @@ import org.springframework.kafka.core.KafkaAdmin;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 @ExtendWith(SpringExtension.class)
+@SuppressWarnings("unchecked")
 class TopicProvisionerTest {
 
     KafkaAdmin mockKafkaAdmin;

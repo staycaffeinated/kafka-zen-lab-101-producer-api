@@ -17,12 +17,13 @@ class ProductViewedEventTest {
 
         String result = event.toString();
         assertThat(result)
-                .contains("eventType:")
-                .contains("correlationId:")
-                .contains("partitionKey:")
-                .contains("eventId:")
-                .contains("timestamp:")
-                .contains("sessionId:");
+                .contains("eventType=")
+                .contains("partitionKey=")
+                .contains("eventId=")
+                .contains("timestamp=")
+                .doesNotContain("correlationId=")
+                .doesNotContain("sessionId=")
+                .doesNotContain("userId=");
     }
 
     public static ProductViewedEvent getProductViewedEvent() {

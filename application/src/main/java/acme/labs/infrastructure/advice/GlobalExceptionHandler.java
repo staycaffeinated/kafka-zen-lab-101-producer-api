@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 [CopyrightOwner]
+ * Copyright 2026 Acme Labs
  */
 package acme.labs.infrastructure.advice;
 
@@ -58,7 +58,7 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         for (final var constraint : constraintViolations) {
             ObjectNode objectNode = jsonMapper.createObjectNode();
 
-            String className = constraint.getLeafBean().toString().split("@")[0];
+            String className = constraint.getLeafBean().getClass().getSimpleName();
             String message = constraint.getMessage();
             String propertyPath = constraint.getPropertyPath().toString().split("\\.")[0];
             Object invalidValue = constraint.getInvalidValue();

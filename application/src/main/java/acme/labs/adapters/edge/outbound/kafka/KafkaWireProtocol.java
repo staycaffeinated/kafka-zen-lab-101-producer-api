@@ -34,6 +34,7 @@ public class KafkaWireProtocol implements IWireProtocol {
 
     @Override
     public CompletableFuture<Void> close() {
+        kafkaTemplate.flush();
         return CompletableFuture.completedFuture(null);
     }
 }

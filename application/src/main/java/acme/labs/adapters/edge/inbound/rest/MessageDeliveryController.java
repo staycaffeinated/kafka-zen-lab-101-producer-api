@@ -1,9 +1,9 @@
 /*
- * Copyright 2026 [CopyrightOwner]
+ * Copyright 2026 Acme Labs
  */
 package acme.labs.adapters.edge.inbound.rest;
 
-import acme.labs.application.usecases.MessageDeliveryService;
+import acme.labs.domain.edge.inbound.MessageDeliveryUseCase;
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.responses.ApiResponse;
 import io.swagger.v3.oas.annotations.responses.ApiResponses;
@@ -25,13 +25,13 @@ import org.springframework.web.bind.annotation.RestController;
 @Slf4j
 public class MessageDeliveryController {
 
-    private final MessageDeliveryService messageDeliveryService;
+    private final MessageDeliveryUseCase messageDeliveryUseCase;
 
     @Operation(summary = "Publish fake click events")
     @ApiResponses(value = {@ApiResponse(responseCode = "200", description = "Publish some events")})
     @PostMapping(value = "")
     public ResponseEntity<@NonNull Void> publish() {
-        messageDeliveryService.publishMessages();
+        messageDeliveryUseCase.publishMessages();
         return ResponseEntity.ok().build();
     }
 
@@ -43,7 +43,7 @@ public class MessageDeliveryController {
             log.info("===> Invalid seconds value: {}", seconds);
             return ResponseEntity.badRequest().build();
         }
-        messageDeliveryService.publishMessagesForNSeconds(seconds);
+        messageDeliveryUseCase.publishMessagesForNSeconds(seconds);
         return ResponseEntity.ok().build();
     }
 }

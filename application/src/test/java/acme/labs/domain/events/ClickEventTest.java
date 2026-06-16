@@ -10,6 +10,6 @@ class ClickEventTest {
     void shouldBuildString() {
         ClickEvent event = ProductViewedEventTest.getProductViewedEvent();
         String result = event.toString();
-        assertThat(result).contains("eventId:");
+        assertThat(result).contains("eventId=");
     }
 }

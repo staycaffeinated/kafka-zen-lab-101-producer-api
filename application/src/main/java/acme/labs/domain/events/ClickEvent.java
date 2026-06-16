@@ -4,12 +4,14 @@ import java.time.Instant;
 import lombok.AllArgsConstructor;
 import lombok.Getter;
 import lombok.NoArgsConstructor;
+import lombok.ToString;
 import lombok.experimental.SuperBuilder;
 
 @Getter
 @SuperBuilder
 @AllArgsConstructor
 @NoArgsConstructor
+@ToString(exclude = {"userId", "sessionId", "correlationId"})
 public abstract sealed class ClickEvent permits ProductViewedEvent, ProductAddedToCartEvent {
 
     private String eventId;
@@ -19,14 +21,4 @@ public abstract sealed class ClickEvent permits ProductViewedEvent, ProductAdded
     private String sessionId;
     private String correlationId;
     private String partitionKey;
-
-    public String toString() {
-        return "ClickEvent: eventId: '" + eventId + "'" + ", eventType: '"
-                + eventType + "'" + ", timestamp: '"
-                + timestamp + "'" + ", userId: '"
-                + userId + "'" + ", sessionId: '"
-                + sessionId + "'" + ", correlationId: '"
-                + correlationId + "'" + ", partitionKey: '"
-                + partitionKey + "'";
-    }
 }

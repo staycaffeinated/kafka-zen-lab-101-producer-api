@@ -4,6 +4,7 @@ import acme.labs.domain.model.Context;
 import acme.labs.domain.model.Product;
 import lombok.Getter;
 import lombok.RequiredArgsConstructor;
+import lombok.ToString;
 import lombok.experimental.SuperBuilder;
 
 /**
@@ -45,13 +46,9 @@ import lombok.experimental.SuperBuilder;
 @Getter
 @SuperBuilder
 @RequiredArgsConstructor
+@ToString(callSuper = true)
 public final class ProductViewedEvent extends ClickEvent {
 
     private Product product;
     private Context context;
-
-    @Override
-    public String toString() {
-        return super.toString() + ", product: " + product + ", context: " + context;
-    }
 }

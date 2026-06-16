@@ -1,5 +1,5 @@
 /*
- * Copyright 2026 [CopyrightOwner]
+ * Copyright 2026 Acme Labs
  */
 package acme.labs.adapters.edge.outbound.kafka;
 
@@ -7,13 +7,14 @@ import static org.assertj.core.api.Assertions.assertThat;
 
 import acme.labs.adapters.internal.topology.Schema;
 import java.time.Duration;
-import java.util.ArrayList;
+import java.util.List;
 import java.util.Map;
+import java.util.UUID;
+import java.util.stream.StreamSupport;
 import org.apache.kafka.clients.consumer.Consumer;
 import org.apache.kafka.clients.consumer.ConsumerConfig;
 import org.apache.kafka.clients.consumer.ConsumerRecord;
 import org.apache.kafka.common.serialization.StringDeserializer;
-import org.jetbrains.annotations.NotNull;
 import org.junit.jupiter.api.AfterEach;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
@@ -52,16 +53,16 @@ class KafkaWireProtocolIT {
                 ConsumerConfig.BOOTSTRAP_SERVERS_CONFIG,
                 broker.getBrokersAsString(),
                 ConsumerConfig.GROUP_ID_CONFIG,
-                "wire-protocol-test-group",
+                "wire-protocol-it-" + UUID.randomUUID(),
                 ConsumerConfig.AUTO_OFFSET_RESET_CONFIG,
-                "latest",
+                "earliest",
                 ConsumerConfig.ENABLE_AUTO_COMMIT_CONFIG,
-                "true",
+                "false",
                 ConsumerConfig.KEY_DESERIALIZER_CLASS_CONFIG,
                 StringDeserializer.class,
                 ConsumerConfig.VALUE_DESERIALIZER_CLASS_CONFIG,
                 StringDeserializer.class);
-        consumer = new DefaultKafkaConsumerFactory<@NotNull String, @NotNull String>(props).createConsumer();
+        consumer = new DefaultKafkaConsumerFactory<String, String>(props).createConsumer();
         broker.consumeFromAnEmbeddedTopic(consumer, Schema.Topics.CLICK_EVENT_RECEIVED);
         var assignment = consumer.assignment();
         consumer.seekToEnd(assignment);
@@ -105,10 +106,10 @@ class KafkaWireProtocolIT {
         }
     }
 
-    private ArrayList<ConsumerRecord<String, String>> pollRecords() {
+    private List<ConsumerRecord<String, String>> pollRecords() {
         var polled = consumer.poll(CONSUMER_TIMEOUT);
-        var result = new ArrayList<ConsumerRecord<String, String>>();
-        polled.records(Schema.Topics.CLICK_EVENT_RECEIVED).forEach(result::add);
-        return result;
+        return StreamSupport.stream(
+                        polled.records(Schema.Topics.CLICK_EVENT_RECEIVED).spliterator(), false)
+                .toList();
     }
 }

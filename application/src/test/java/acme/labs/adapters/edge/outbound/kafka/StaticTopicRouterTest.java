@@ -14,4 +14,9 @@ class StaticTopicRouterTest {
         String topic = router.route("test");
         assertThat(topic).isEqualTo(Schema.Topics.CLICK_EVENT_RECEIVED);
     }
+
+    @Test
+    void shouldReturnDlqTopic() {
+        assertThat(router.dlqTopic()).isEqualTo(Schema.Topics.CLICK_EVENT_DLQ);
+    }
 }
