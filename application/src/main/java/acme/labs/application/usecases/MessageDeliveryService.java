@@ -17,14 +17,13 @@ public class MessageDeliveryService implements MessageDeliveryUseCase {
     private final ClickEventSupplier clickEventSupplier;
     private final ScheduledExecutorService scheduler;
 
-    // @Transactional("kafkaTransactionManager")
     public void publishMessages() {
         clickEventSupplier.sampleOfProductAddedToCartEvent(10).forEach(publisher::publish);
         clickEventSupplier.sampleOfProductViewedEvent(10).forEach(publisher::publish);
     }
 
     public void publishMessagesForNSeconds(int seconds) {
-        ScheduledFuture<?> task = scheduler.scheduleAtFixedRate(this::publishMessages, 0, 100, TimeUnit.MILLISECONDS);
-        scheduler.schedule(() -> task.cancel(false), seconds, TimeUnit.SECONDS);
+        ScheduledFuture<?> task = scheduler.scheduleAtFixedRate(this::publishMessages, 0, seconds, TimeUnit.SECONDS);
+        scheduler.schedule(() -> task.cancel(false), seconds + 10, TimeUnit.SECONDS);
     }
 }
