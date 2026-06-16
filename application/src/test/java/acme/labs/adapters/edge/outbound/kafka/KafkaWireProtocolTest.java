@@ -14,7 +14,7 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 @ExtendWith(SpringExtension.class)
-class ProductMessageProducerTest {
+class KafkaWireProtocolTest {
 
     KafkaWireProtocol producerUnderTest;
 

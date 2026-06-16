@@ -51,9 +51,11 @@ public class TopicProvisioner {
                         }
                     }));
             result.all().get(10, TimeUnit.SECONDS);
-        } catch (ExecutionException | InterruptedException | TimeoutException e) {
-            log.warn("Topic provisioning did not complete within timeout: {}", e.getMessage());
+        } catch (InterruptedException e) {
+            log.warn("Topic provisioning was interrupted: {}", e.getMessage());
             Thread.currentThread().interrupt();
+        } catch (ExecutionException | TimeoutException e) {
+            log.warn("Topic provisioning did not complete: {}", e.getMessage());
         }
     }
 }
