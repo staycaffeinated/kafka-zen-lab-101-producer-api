@@ -1,4 +1,4 @@
-package acme.labs.domain.edge.out;
+package acme.labs.domain.edge.outbound;
 
 import acme.labs.domain.events.ProductAddedToCartEvent;
 import acme.labs.domain.events.ProductViewedEvent;

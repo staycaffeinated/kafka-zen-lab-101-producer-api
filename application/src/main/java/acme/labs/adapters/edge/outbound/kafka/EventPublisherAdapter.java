@@ -1,42 +1,35 @@
 package acme.labs.adapters.edge.outbound.kafka;
 
 import acme.labs.adapters.internal.topology.Schema;
-import acme.labs.domain.edge.out.MessageProducer;
-import acme.labs.domain.edge.out.ProductEventPublisher;
-import acme.labs.domain.edge.out.TopicRouter;
+import acme.labs.domain.edge.outbound.ClickEventPublisher;
+import acme.labs.domain.edge.outbound.IMessageTransmitter;
+import acme.labs.domain.edge.outbound.TopicRouter;
 import acme.labs.domain.events.ClickEvent;
-import acme.labs.domain.events.ProductAddedToCartEvent;
-import acme.labs.domain.events.ProductViewedEvent;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.json.JsonMapper;
 
 @Slf4j
 @Component
-public class KafkaEventPublisher implements ProductEventPublisher {
+public class KafkaEventPublisher implements ClickEventPublisher {
 
     private final TopicRouter topicRouter;
-    private final MessageProducer messageProducer;
+    private final IMessageTransmitter messageProducer;
     private final JsonMapper jsonMapper;
 
-    public KafkaEventPublisher(TopicRouter topicRouter, MessageProducer messageProducer, JsonMapper jsonMapper) {
+    public KafkaEventPublisher(TopicRouter topicRouter, IMessageTransmitter messageProducer, JsonMapper jsonMapper) {
         this.topicRouter = topicRouter;
         this.messageProducer = messageProducer;
         this.jsonMapper = jsonMapper;
     }
 
     @Override
-    public void publish(ProductViewedEvent event) {
+    public void publish(ClickEvent event) {
         doPublish(event);
     }
 
     @Override
-    public void publish(ProductAddedToCartEvent event) {
-        doPublish(event);
-    }
-
-    @Override
-    public void publishBatch(Iterable<ProductViewedEvent> events) {
+    public void publishBatch(Iterable<ClickEvent> events) {
         events.forEach(this::publish);
     }
 

@@ -1,6 +1,6 @@
 package acme.labs.adapters.edge.outbound.kafka;
 
-import acme.labs.domain.edge.out.MessageProducer;
+import acme.labs.domain.edge.outbound.IMessageTransmitter;
 import java.util.concurrent.CompletableFuture;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -11,12 +11,13 @@ import org.springframework.stereotype.Component;
 @Slf4j
 @Component
 @RequiredArgsConstructor
-public class ProductMessageProducer implements MessageProducer {
+public class KafkaMessageTransmitterAdapter implements IMessageTransmitter {
 
     private final KafkaTemplate<@NonNull String, @NonNull String> kafkaTemplate;
 
     @Override
     public CompletableFuture<Void> send(String topic, String key, String value) {
+        log.debug("===> Sending message to topic {} with key {} and value {}", topic, key, value);
         return kafkaTemplate
                 .send(topic, key, value)
                 .thenAccept(result -> log.debug(
