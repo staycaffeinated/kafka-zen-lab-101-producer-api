@@ -8,7 +8,7 @@ plugins {
     alias(libs.plugins.lombok.plugin)
 }
 
-version='0.0.1'
+version='1.0.0'
 
 
 // --------------------------------------------------------------------------------
@@ -64,9 +64,19 @@ jib {
     from {
         // any java version compatible with Spring Boot 4.x should work
         image = 'eclipse-temurin:21-jre-jammy'
+        platforms {
+            platform {
+                os = 'linux'
+                architecture = 'arm64'
+            }
+            platform {
+                os = 'linux'
+                architecture = 'amd64'
+            }
+        }
     }
     to {
-        image = 'kafka-lab-001-producer-api'
+        image = 'kafka-zen-lab-101-producer-api'
         tags = [ 'latest', version ]
     }
     container {

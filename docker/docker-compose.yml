@@ -1,8 +1,16 @@
-version: '3.8'
 
 services:
     application:
-        container_name: "kafka-lab-001-producer-api_api"
-        image: "kafka-lab-001-producer-api:latest"
+        container_name: "kafka-zen-lab-101-producer-api"
+        image: "kafka-zen-lab-101-producer-api:latest"
         ports:
-            - "8080:8080"
+            - "18080:8080"
+        pull_policy: never
+        restart: unless-stopped
+        healthcheck:
+          test: [ "CMD", "wget", "--quiet", "--tries=1", "--spider", "http://localhost:8080/actuator/health/liveness" ]
+          interval: 30s
+          timeout: 5s
+          retries: 3
+          start_period: 30s
+
