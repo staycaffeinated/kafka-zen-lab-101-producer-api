@@ -4,7 +4,7 @@ import static org.assertj.core.api.Assertions.assertThat;
 import static org.mockito.Mockito.*;
 
 import acme.labs.adapters.internal.topology.Schema;
-import acme.labs.domain.edge.outbound.IWireProtocol;
+import acme.labs.domain.edge.outbound.ISendProtocol;
 import acme.labs.domain.edge.outbound.TopicRouter;
 import acme.labs.domain.events.ClickEvent;
 import acme.labs.domain.events.ProductAddedToCartEvent;
@@ -27,7 +27,7 @@ class KafkaEventPublisherTest {
     TopicRouter topicRouter;
 
     @MockitoBean
-    IWireProtocol messageProducer;
+    ISendProtocol messageProducer;
 
     JsonMapper jsonMapper = JsonMapper.builder().build();
 

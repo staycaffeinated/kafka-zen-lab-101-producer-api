@@ -35,12 +35,12 @@ import org.springframework.test.context.TestPropertySource;
             "spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}",
             "spring.kafka.producer.bootstrap-servers=${spring.embedded.kafka.brokers}"
         })
-class KafkaWireProtocolIT {
+class KafkaSendProtocolIntegrationTest {
 
     private static final Duration CONSUMER_TIMEOUT = Duration.ofSeconds(5);
 
     @Autowired
-    KafkaWireProtocol producerUnderTest;
+    KafkaSendProtocol producerUnderTest;
 
     @Autowired
     EmbeddedKafkaBroker broker;

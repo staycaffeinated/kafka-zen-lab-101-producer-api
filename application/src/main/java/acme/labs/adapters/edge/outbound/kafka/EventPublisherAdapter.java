@@ -1,7 +1,7 @@
 package acme.labs.adapters.edge.outbound.kafka;
 
 import acme.labs.domain.edge.outbound.ClickEventPublisher;
-import acme.labs.domain.edge.outbound.IWireProtocol;
+import acme.labs.domain.edge.outbound.ISendProtocol;
 import acme.labs.domain.edge.outbound.TopicRouter;
 import acme.labs.domain.events.ClickEvent;
 import lombok.extern.slf4j.Slf4j;
@@ -13,10 +13,10 @@ import tools.jackson.databind.json.JsonMapper;
 public class EventPublisherAdapter implements ClickEventPublisher {
 
     private final TopicRouter topicRouter;
-    private final IWireProtocol messageProducer;
+    private final ISendProtocol messageProducer;
     private final JsonMapper jsonMapper;
 
-    public EventPublisherAdapter(TopicRouter topicRouter, IWireProtocol messageProducer, JsonMapper jsonMapper) {
+    public EventPublisherAdapter(TopicRouter topicRouter, ISendProtocol messageProducer, JsonMapper jsonMapper) {
         this.topicRouter = topicRouter;
         this.messageProducer = messageProducer;
         this.jsonMapper = jsonMapper;

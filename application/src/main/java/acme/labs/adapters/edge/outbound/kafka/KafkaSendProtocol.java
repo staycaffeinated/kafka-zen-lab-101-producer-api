@@ -1,6 +1,6 @@
 package acme.labs.adapters.edge.outbound.kafka;
 
-import acme.labs.domain.edge.outbound.IWireProtocol;
+import acme.labs.domain.edge.outbound.ISendProtocol;
 import java.util.concurrent.CompletableFuture;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -11,7 +11,7 @@ import org.springframework.stereotype.Component;
 @Slf4j
 @Component
 @RequiredArgsConstructor
-public class KafkaWireProtocol implements IWireProtocol {
+public class KafkaSendProtocol implements ISendProtocol {
 
     private final KafkaTemplate<@NonNull String, @NonNull String> kafkaTemplate;
 

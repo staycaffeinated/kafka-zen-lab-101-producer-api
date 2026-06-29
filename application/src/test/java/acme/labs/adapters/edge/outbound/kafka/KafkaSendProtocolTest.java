@@ -13,16 +13,16 @@ import org.springframework.test.context.bean.override.mockito.MockitoBean;
 import org.springframework.test.context.junit.jupiter.SpringExtension;
 
 @ExtendWith(SpringExtension.class)
-class KafkaWireProtocolTest {
+class KafkaSendProtocolTest {
 
-    KafkaWireProtocol producerUnderTest;
+    KafkaSendProtocol producerUnderTest;
 
     @MockitoBean
     KafkaTemplate<String, String> mockKafkaTemplate;
 
     @BeforeEach
     void setUp() {
-        producerUnderTest = new KafkaWireProtocol(mockKafkaTemplate);
+        producerUnderTest = new KafkaSendProtocol(mockKafkaTemplate);
     }
 
     @Test

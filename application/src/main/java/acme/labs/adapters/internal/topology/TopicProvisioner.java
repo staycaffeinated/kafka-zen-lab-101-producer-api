@@ -18,7 +18,7 @@ import org.springframework.stereotype.Component;
  * This is a convenience class that creates the standard topics used by the application.
  * Auto-creating topics and state stores is usually acceptable for local development.
  * Production environments usually have Kubernetes, Terraform or an equivalent tool
- * create the topics.
+ * to create the topics.
  */
 
 @Component
