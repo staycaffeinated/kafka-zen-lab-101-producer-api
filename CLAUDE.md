@@ -1,0 +1,104 @@
+# CLAUDE.md
+
+This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
+
+## Commands
+
+```bash
+# Build (also runs spotlessApply, unit tests, and integration tests)
+./gradlew build
+
+# Unit tests only
+./gradlew test
+
+# Integration tests only
+./gradlew integrationTest
+
+# Run a single test class
+./gradlew test --tests "acme.labs.adapters.edge.outbound.kafka.KafkaEventPublisherTest"
+
+# Run a single nested test class
+./gradlew test --tests "acme.labs.adapters.edge.outbound.kafka.KafkaEventPublisherTest\$ProductAddedToCartEventUseCases"
+
+# Apply code formatting (Palantir Java Format via Spotless)
+./gradlew spotlessApply
+
+# Check formatting without applying
+./gradlew spotlessCheck
+
+# Start the app locally (requires Kafka on localhost:9092)
+./gradlew bootRun
+
+# Build Docker image via Jib (no Docker daemon needed)
+./gradlew jibDockerBuild
+
+# Check for dependency updates
+./gradlew dependencyUpdates
+
+# Build + SonarQube coverage export (configure gradle.properties first)
+./gradlew clean build sonar
+```
+
+API docs when running locally:
+- Swagger UI: `http://localhost:8080/swagger-ui/index.html`
+- OpenAPI JSON: `http://localhost:8080/v3/api-docs`
+
+## Architecture
+
+Hexagonal (ports-and-adapters) architecture under the `acme.labs` root package.
+
+### Layer map
+
+| Package | Role |
+|---|---|
+| `domain.events` | Immutable event value objects (`ClickEvent`, `ProductViewedEvent`, `ProductAddedToCartEvent`) |
+| `domain.model` | Supporting value objects (`Product`, `Context`) |
+| `domain.edge.inbound` | Inbound ports — `MessageDeliveryUseCase`, `ClickEventSupplier` |
+| `domain.edge.outbound` | Outbound ports — `ClickEventPublisher`, `ISendProtocol`, `TopicRouter` |
+| `application.usecases` | `MessageDeliveryService` — orchestrates supplier → publisher flow, supports scheduled burst publishing |
+| `adapters.edge.inbound.rest` | REST controllers (`MessageDeliveryController`, `RootController`) |
+| `adapters.edge.inbound.suppliers` | `ProductClickEventSupplier` — generates fake events via DataFaker |
+| `adapters.edge.outbound.kafka` | Kafka adapters: `EventPublisherAdapter` (implements `ClickEventPublisher`), `KafkaSendProtocol` (implements `ISendProtocol`), `StaticTopicRouter` |
+| `adapters.internal.topology` | `TopicProvisioner` (auto-creates topics on startup via `@PostConstruct`), `Schema` (topic name constants) |
+| `infrastructure.config` | Spring config beans, Kafka producer/admin config, ObjectMapper, executor, date converters |
+| `infrastructure.advice` | `GlobalExceptionHandler` |
+| `infrastructure.profiles` | `SpringProfiles` constants |
+
+### Data flow
+
+```
+POST /publish
+  → MessageDeliveryController
+  → MessageDeliveryUseCase (MessageDeliveryService)
+  → ClickEventSupplier.sample*() → List<ClickEvent>
+  → ClickEventPublisher.publish() (EventPublisherAdapter)
+  → TopicRouter.route(eventType) → topic name
+  → ISendProtocol.send(topic, key, payload) (KafkaSendProtocol → KafkaTemplate)
+  → on failure: ISendProtocol.send(dlqTopic, ...)
+```
+
+### Kafka topics
+
+Defined in `Schema.Topics` (never hardcode topic strings elsewhere):
+- `kafka-zen.lab-101.traffic-simulator.click-event.received` — primary topic
+- `kafka-zen.lab-101.traffic-simulator.click-event.received.dlq` — dead letter queue
+
+Topics are auto-created at startup (`TopicProvisioner`). This is intentional for local dev; production uses Terraform/Kubernetes.
+
+### Testing conventions
+
+- Unit tests in `src/test/java` — use `@Nested` inner classes to group use cases
+- Integration tests in `src/integrationTest/java` — separate Gradle source set
+- Kafka integration tests use Spring's `@EmbeddedKafka` (not Testcontainers); Testcontainers is available for other use cases
+- `src/testFixtures` provides shared test builders/fixtures across test source sets
+- Both test types run on `./gradlew build` / `./gradlew check`
+
+### Build conventions
+
+Custom Gradle convention plugins live in `gradle/plugins/java-conventions/src/main/groovy/`:
+- `buildlogic.spotless` — Palantir Java Format, auto-applied on `build`/`check`
+- `buildlogic.integration-test` — defines the `integrationTest` JVM test suite
+- `buildlogic.jacoco` — JaCoCo coverage (unit + integration)
+- `buildlogic.lint` — Nebula lint
+
+Java version set in `.java-version` (default: 17). Jib Docker image uses `eclipse-temurin:21-jre-jammy`.
