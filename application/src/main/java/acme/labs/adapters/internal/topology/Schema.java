@@ -19,8 +19,8 @@ public class Schema {
 
     // These are the topics used by the application.
     public static class Topics {
-        public static final String CLICK_EVENT_RECEIVED = "acme.ecommerce.dev.traffic-simulator.click-event.received";
-        public static final String CLICK_EVENT_DLQ = "acme.ecommerce.dev.traffic-simulator.click-event.received.dlq";
+        public static final String CLICK_EVENT_RECEIVED = "kafka-zen.lab-101.traffic-simulator.click-event.received";
+        public static final String CLICK_EVENT_DLQ = "kafka-zen.lab-101.traffic-simulator.click-event.received.dlq";
 
         private Topics() {
             // sealed
