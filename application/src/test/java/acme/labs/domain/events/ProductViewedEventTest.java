@@ -70,6 +70,6 @@ class ProductViewedEventTest {
     }
 
     private static Instant getTimestamp() {
-        return Instant.now();
+        return Instant.parse("2026-07-04T10:00:00Z");
     }
 }
