@@ -46,7 +46,7 @@ management:
 
 spring:
   application:
-    name: kafka-lab-001-producer-api
+    name: kafka-zen-lab-101-producer-api
 
   jackson:
     date-format: "yyyy-MM-dd HH:mm:ss"
