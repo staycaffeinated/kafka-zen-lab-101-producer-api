@@ -442,7 +442,7 @@ kafka-zen-lab-101-producer-api/
 
 ## Spring Profiles
 
-Defined in `acme.labs.infrastructure.profiles.SpringProfiles`:
+Defined in `profiles.infrastructure.zen.kafka.SpringProfiles`:
 
 | Constant | Value | When used |
 |---|---|---|

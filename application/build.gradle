@@ -29,7 +29,6 @@ dependencies {
     implementation libs.spring.boot.starter.actuator
     implementation libs.spring.boot.starter.web
     implementation libs.spring.boot.starter.validation
-    implementation libs.jakarta.persistence.api
     implementation libs.jackson.core
     implementation libs.jackson.databind
     implementation libs.swagger.annotations
@@ -54,7 +53,6 @@ dependencies {
     testImplementation libs.testcontainers.jupiter
     testImplementation libs.testcontainers.kafka
 
-    testFixturesImplementation libs.jakarta.persistence.api
     testFixturesImplementation libs.datafaker
 }
 // --------------------------------------------------------------------------------

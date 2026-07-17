@@ -1,0 +1,33 @@
+/*
+ * Copyright 2026 Acme Labs
+ */
+
+package zen.kafka.adapters.inbound.rest;
+
+import static org.assertj.core.api.Assertions.assertThat;
+
+import org.junit.jupiter.api.BeforeEach;
+import org.junit.jupiter.api.Nested;
+import org.junit.jupiter.api.Test;
+
+class RootControllerTest {
+
+    RootController rootController;
+
+    @BeforeEach
+    void setUp() {
+        rootController = new RootController();
+    }
+
+    @Nested
+    class TestRootRoute {
+        /*
+         * Ensure the root controller handles GET requests
+         */
+        @Test
+        void shouldGetRootPage() {
+            var response = rootController.getHome();
+            assertThat(response).isNotNull();
+        }
+    }
+}

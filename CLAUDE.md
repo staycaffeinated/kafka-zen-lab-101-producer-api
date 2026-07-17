@@ -15,10 +15,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ./gradlew integrationTest
 
 # Run a single test class
-./gradlew test --tests "acme.labs.adapters.edge.outbound.kafka.KafkaEventPublisherTest"
+./gradlew test --tests "kafka.outbound.edge.adapters.zen.kafka.KafkaEventPublisherTest"
 
 # Run a single nested test class
-./gradlew test --tests "acme.labs.adapters.edge.outbound.kafka.KafkaEventPublisherTest\$ProductAddedToCartEventUseCases"
+./gradlew test --tests "kafka.outbound.edge.adapters.zen.kafka.KafkaEventPublisherTest\$ProductAddedToCartEventUseCases"
 
 # Apply code formatting (Palantir Java Format via Spotless)
 ./gradlew spotlessApply

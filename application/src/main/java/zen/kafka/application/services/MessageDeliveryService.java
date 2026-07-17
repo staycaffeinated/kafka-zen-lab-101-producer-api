@@ -1,0 +1,29 @@
+package zen.kafka.application.services;
+
+import java.util.concurrent.ScheduledExecutorService;
+import java.util.concurrent.ScheduledFuture;
+import java.util.concurrent.TimeUnit;
+import lombok.RequiredArgsConstructor;
+import org.springframework.stereotype.Service;
+import zen.kafka.domain.edge.inbound.ClickEventSupplier;
+import zen.kafka.domain.edge.inbound.MessageDeliveryUseCase;
+import zen.kafka.domain.edge.outbound.ClickEventPublisher;
+
+@Service
+@RequiredArgsConstructor
+public class MessageDeliveryService implements MessageDeliveryUseCase {
+
+    private final ClickEventPublisher publisher;
+    private final ClickEventSupplier clickEventSupplier;
+    private final ScheduledExecutorService scheduler;
+
+    public void publishMessages() {
+        clickEventSupplier.sampleOfProductAddedToCartEvent(10).forEach(publisher::publish);
+        clickEventSupplier.sampleOfProductViewedEvent(10).forEach(publisher::publish);
+    }
+
+    public void publishMessagesForNSeconds(int seconds) {
+        ScheduledFuture<?> task = scheduler.scheduleAtFixedRate(this::publishMessages, 0, 1, TimeUnit.SECONDS);
+        scheduler.schedule(() -> task.cancel(false), seconds, TimeUnit.SECONDS);
+    }
+}
