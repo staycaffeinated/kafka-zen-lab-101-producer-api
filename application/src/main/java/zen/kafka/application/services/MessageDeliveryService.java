@@ -5,7 +5,7 @@ import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import zen.kafka.application.port.in.ClickEventSupplier;
+import zen.kafka.application.port.in.EventSampleFactory;
 import zen.kafka.application.port.in.MessageDeliveryUseCase;
 import zen.kafka.application.port.out.ClickEventPublisher;
 
@@ -14,7 +14,7 @@ import zen.kafka.application.port.out.ClickEventPublisher;
 public class MessageDeliveryService implements MessageDeliveryUseCase {
 
     private final ClickEventPublisher publisher;
-    private final ClickEventSupplier clickEventSupplier;
+    private final EventSampleFactory clickEventSupplier;
     private final ScheduledExecutorService scheduler;
 
     public void publishMessages() {

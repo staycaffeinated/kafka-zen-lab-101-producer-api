@@ -11,7 +11,7 @@ import java.util.stream.Stream;
 import lombok.extern.slf4j.Slf4j;
 import net.datafaker.Faker;
 import org.springframework.stereotype.Component;
-import zen.kafka.application.port.in.ClickEventSupplier;
+import zen.kafka.application.port.in.EventSampleFactory;
 import zen.kafka.domain.events.ProductAddedToCartEvent;
 import zen.kafka.domain.events.ProductViewedEvent;
 import zen.kafka.domain.model.Context;
@@ -19,7 +19,7 @@ import zen.kafka.domain.model.Product;
 
 @Component
 @Slf4j
-public class ProductClickEventSupplier implements ClickEventSupplier {
+public class ProductClickEventSupplier implements EventSampleFactory {
 
     private final Faker faker = new Faker();
 
