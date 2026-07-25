@@ -97,7 +97,8 @@ public class ProductClickEventSupplier implements EventSampleFactory {
     }
 
     private Context getContext() {
-        return new Context("pg-" + shortUUID(), 1L, faker.commerce().vendor(), "some referrer", "show me products like...");
+        return new Context(
+                "pg-" + shortUUID(), 1L, faker.commerce().vendor(), "some referrer", "show me products like...");
     }
 
     private String shortUUID() {

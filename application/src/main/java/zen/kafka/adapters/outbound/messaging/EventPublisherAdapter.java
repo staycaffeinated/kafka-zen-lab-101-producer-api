@@ -40,7 +40,9 @@ public class EventPublisherAdapter implements ClickEventPublisher {
             log.info("Event published to topic: {}", topic);
         } catch (Exception ex) {
             log.error("Failed to publish to topic {}, routing to DLQ: {}", topic, ex.getMessage());
-            messageProducer.send(topicRouter.dlqTopic(), event.getPartitionKey(), payload).join();
+            messageProducer
+                    .send(topicRouter.dlqTopic(), event.getPartitionKey(), payload)
+                    .join();
             log.warn("Event routed to DLQ: {}", topicRouter.dlqTopic());
         }
     }

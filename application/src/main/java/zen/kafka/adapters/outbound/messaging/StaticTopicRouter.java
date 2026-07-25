@@ -1,7 +1,7 @@
 package zen.kafka.adapters.outbound.messaging;
 
 import org.springframework.stereotype.Component;
-import zen.kafka.adapters.outbound.messaging.Schema;
+import zen.kafka.adapters.outbound.messaging.topology.Schema;
 import zen.kafka.application.port.out.TopicRouter;
 
 @Component
