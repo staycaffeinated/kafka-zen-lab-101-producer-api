@@ -15,10 +15,10 @@ This file provides guidance to Claude Code (claude.ai/code) when working with co
 ./gradlew integrationTest
 
 # Run a single test class
-./gradlew test --tests "kafka.outbound.edge.adapters.zen.kafka.KafkaEventPublisherTest"
+./gradlew test --tests "zen.kafka.adapters.outbound.messaging.KafkaEventPublisherTest"
 
 # Run a single nested test class
-./gradlew test --tests "kafka.outbound.edge.adapters.zen.kafka.KafkaEventPublisherTest\$ProductAddedToCartEventUseCases"
+./gradlew test --tests "zen.kafka.adapters.outbound.messaging.KafkaEventPublisherTest\$ProductAddedToCartEventUseCases"
 
 # Apply code formatting (Palantir Java Format via Spotless)
 ./gradlew spotlessApply
@@ -45,24 +45,23 @@ API docs when running locally:
 
 ## Architecture
 
-Hexagonal (ports-and-adapters) architecture under the `acme.labs` root package.
+Hexagonal (ports-and-adapters) architecture under the `zen.kafka` root package.
 
 ### Layer map
 
 | Package | Role |
 |---|---|
-| `domain.events` | Immutable event value objects (`ClickEvent`, `ProductViewedEvent`, `ProductAddedToCartEvent`) |
-| `domain.model` | Supporting value objects (`Product`, `Context`) |
-| `domain.edge.inbound` | Inbound ports — `MessageDeliveryUseCase`, `ClickEventSupplier` |
-| `domain.edge.outbound` | Outbound ports — `ClickEventPublisher`, `ISendProtocol`, `TopicRouter` |
-| `application.usecases` | `MessageDeliveryService` — orchestrates supplier → publisher flow, supports scheduled burst publishing |
-| `adapters.edge.inbound.rest` | REST controllers (`MessageDeliveryController`, `RootController`) |
-| `adapters.edge.inbound.suppliers` | `ProductClickEventSupplier` — generates fake events via DataFaker |
-| `adapters.edge.outbound.kafka` | Kafka adapters: `EventPublisherAdapter` (implements `ClickEventPublisher`), `KafkaSendProtocol` (implements `ISendProtocol`), `StaticTopicRouter` |
-| `adapters.internal.topology` | `TopicProvisioner` (auto-creates topics on startup via `@PostConstruct`), `Schema` (topic name constants) |
+| `domain.events` | Immutable sealed event hierarchy (`ClickEvent`, `ProductViewedEvent`, `ProductAddedToCartEvent`) — all fields `final` |
+| `domain.model` | Value object records (`Product`, `Context`) |
+| `application.port.in` | Inbound ports — `MessageDeliveryUseCase`, `ClickEventSupplier` |
+| `application.port.out` | Outbound ports — `ClickEventPublisher`, `MessageBrokerPort`, `TopicRouter` |
+| `application.services` | `MessageDeliveryService` — orchestrates supplier → publisher flow, supports scheduled burst publishing |
+| `adapters.inbound.rest` | REST controllers (`MessageDeliveryController`, `RootController`) |
+| `adapters.inbound.suppliers` | `ProductClickEventSupplier` — generates fake events via DataFaker |
+| `adapters.outbound.messaging` | Kafka adapters: `EventPublisherAdapter` (implements `ClickEventPublisher`), `KafkaSendProtocol` (implements `MessageBrokerPort`), `StaticTopicRouter` (implements `TopicRouter`) |
+| `adapters.outbound.messaging.topology` | `TopicProvisioner` (auto-creates topics on startup via `@PostConstruct`), `Schema` (topic name constants) |
 | `infrastructure.config` | Spring config beans, Kafka producer/admin config, ObjectMapper, executor, date converters |
 | `infrastructure.advice` | `GlobalExceptionHandler` |
-| `infrastructure.profiles` | `SpringProfiles` constants |
 
 ### Data flow
 
@@ -73,8 +72,8 @@ POST /publish
   → ClickEventSupplier.sample*() → List<ClickEvent>
   → ClickEventPublisher.publish() (EventPublisherAdapter)
   → TopicRouter.route(eventType) → topic name
-  → ISendProtocol.send(topic, key, payload) (KafkaSendProtocol → KafkaTemplate)
-  → on failure: ISendProtocol.send(dlqTopic, ...)
+  → MessageBrokerPort.send(topic, key, payload) (KafkaSendProtocol → KafkaTemplate)
+  → on failure: MessageBrokerPort.send(dlqTopic, ...)
 ```
 
 ### Kafka topics
