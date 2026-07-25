@@ -14,6 +14,8 @@ import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import tools.jackson.databind.json.JsonMapper;
 import zen.kafka.adapters.outbound.messaging.topology.Schema;
+import zen.kafka.application.port.out.MessageBrokerPort;
+import zen.kafka.application.port.out.TopicRouter;
 import zen.kafka.domain.events.ClickEvent;
 import zen.kafka.domain.events.ProductAddedToCartEvent;
 import zen.kafka.domain.events.ProductViewedEvent;
@@ -25,7 +27,7 @@ class KafkaEventPublisherTest {
     TopicRouter topicRouter;
 
     @Mock
-    ISendProtocol messageProducer;
+    MessageBrokerPort messageProducer;
 
     JsonMapper jsonMapper = JsonMapper.builder().build();
 

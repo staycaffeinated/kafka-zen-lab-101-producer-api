@@ -5,9 +5,9 @@ import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 import lombok.RequiredArgsConstructor;
 import org.springframework.stereotype.Service;
-import zen.kafka.domain.edge.inbound.ClickEventSupplier;
-import zen.kafka.domain.edge.inbound.MessageDeliveryUseCase;
-import zen.kafka.domain.edge.outbound.ClickEventPublisher;
+import zen.kafka.application.port.in.ClickEventSupplier;
+import zen.kafka.application.port.in.MessageDeliveryUseCase;
+import zen.kafka.application.port.out.ClickEventPublisher;
 
 @Service
 @RequiredArgsConstructor

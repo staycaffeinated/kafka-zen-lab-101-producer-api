@@ -2,6 +2,7 @@ package zen.kafka.adapters.outbound.messaging;
 
 import org.springframework.stereotype.Component;
 import zen.kafka.adapters.outbound.messaging.topology.Schema;
+import zen.kafka.application.port.out.TopicRouter;
 
 @Component
 public class StaticTopicRouter implements TopicRouter {

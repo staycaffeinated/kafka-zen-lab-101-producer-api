@@ -11,7 +11,7 @@ import java.util.stream.Stream;
 import lombok.extern.slf4j.Slf4j;
 import net.datafaker.Faker;
 import org.springframework.stereotype.Component;
-import zen.kafka.domain.edge.inbound.ClickEventSupplier;
+import zen.kafka.application.port.in.ClickEventSupplier;
 import zen.kafka.domain.events.ProductAddedToCartEvent;
 import zen.kafka.domain.events.ProductViewedEvent;
 import zen.kafka.domain.model.Context;
@@ -78,28 +78,26 @@ public class ProductClickEventSupplier implements ClickEventSupplier {
     }
 
     private Product getProduct() {
-        return Product.builder()
-                .productId(getProductId())
-                .name(faker.commerce().productName())
-                .category(faker.commerce().department())
-                .subCategory(faker.commerce().material() + "Goods")
-                .brand(faker.commerce().brand())
-                .sku(shortUUID())
-                .slug(shortUUID())
-                .price(new BigDecimal(faker.commerce().price()))
-                .priceCurrency("USD")
-                .imageUrl("example.com/image/" + shortUUID() + ".jpg")
-                .build();
+        return new Product(
+                getProductId(),
+                shortUUID(),
+                faker.commerce().productName(),
+                shortUUID(),
+                faker.commerce().department(),
+                faker.commerce().material() + "Goods",
+                faker.commerce().brand(),
+                new BigDecimal(faker.commerce().price()),
+                "USD",
+                false,
+                null,
+                null,
+                null,
+                null,
+                "example.com/image/" + shortUUID() + ".jpg");
     }
 
     private Context getContext() {
-        return Context.builder()
-                .pageId("pg-" + shortUUID())
-                .position(1L)
-                .searchQuery("show me products like...")
-                .source(faker.commerce().vendor())
-                .referrer("some referrer")
-                .build();
+        return new Context("pg-" + shortUUID(), 1L, faker.commerce().vendor(), "some referrer", "show me products like...");
     }
 
     private String shortUUID() {

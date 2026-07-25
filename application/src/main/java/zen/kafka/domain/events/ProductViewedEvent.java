@@ -1,7 +1,6 @@
 package zen.kafka.domain.events;
 
 import lombok.Getter;
-import lombok.RequiredArgsConstructor;
 import lombok.ToString;
 import lombok.experimental.SuperBuilder;
 import zen.kafka.domain.model.Context;
@@ -45,10 +44,9 @@ import zen.kafka.domain.model.Product;
  */
 @Getter
 @SuperBuilder
-@RequiredArgsConstructor
 @ToString(callSuper = true)
 public final class ProductViewedEvent extends ClickEvent {
 
-    private Product product;
-    private Context context;
+    private final Product product;
+    private final Context context;
 }

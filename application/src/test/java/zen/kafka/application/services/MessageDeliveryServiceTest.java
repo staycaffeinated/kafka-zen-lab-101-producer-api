@@ -11,8 +11,8 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import zen.kafka.adapters.inbound.suppliers.ProductClickEventSupplier;
-import zen.kafka.domain.edge.inbound.ClickEventSupplier;
-import zen.kafka.domain.edge.outbound.ClickEventPublisher;
+import zen.kafka.application.port.in.ClickEventSupplier;
+import zen.kafka.application.port.out.ClickEventPublisher;
 import zen.kafka.domain.events.ProductAddedToCartEvent;
 import zen.kafka.domain.events.ProductViewedEvent;
 

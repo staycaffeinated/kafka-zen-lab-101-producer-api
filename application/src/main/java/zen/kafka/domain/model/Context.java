@@ -1,14 +1,3 @@
 package zen.kafka.domain.model;
 
-import lombok.Getter;
-import lombok.experimental.SuperBuilder;
-
-@Getter
-@SuperBuilder
-public class Context {
-    private String pageId;
-    private Long position;
-    private String source;
-    private String referrer;
-    private String searchQuery;
-}
+public record Context(String pageId, Long position, String source, String referrer, String searchQuery) {}

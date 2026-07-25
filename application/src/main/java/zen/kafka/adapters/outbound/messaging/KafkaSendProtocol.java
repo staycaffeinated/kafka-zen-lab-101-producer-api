@@ -6,11 +6,12 @@ import lombok.extern.slf4j.Slf4j;
 import org.jspecify.annotations.NonNull;
 import org.springframework.kafka.core.KafkaTemplate;
 import org.springframework.stereotype.Component;
+import zen.kafka.application.port.out.MessageBrokerPort;
 
 @Slf4j
 @Component
 @RequiredArgsConstructor
-public class KafkaSendProtocol implements ISendProtocol {
+public class KafkaSendProtocol implements MessageBrokerPort {
 
     private final KafkaTemplate<@NonNull String, @NonNull String> kafkaTemplate;
 

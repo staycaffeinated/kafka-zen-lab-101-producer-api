@@ -24,6 +24,6 @@ import lombok.experimental.SuperBuilder;
 @ToString(callSuper = true)
 public final class ProductAddedToCartEvent extends ClickEvent {
 
-    private String productId;
-    private Map<String, Serializable> metadata;
+    private final String productId;
+    private final Map<String, Serializable> metadata;
 }

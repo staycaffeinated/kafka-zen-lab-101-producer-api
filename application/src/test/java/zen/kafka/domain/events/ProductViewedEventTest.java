@@ -41,28 +41,26 @@ class ProductViewedEventTest {
     }
 
     private static Product getProduct() {
-        return Product.builder()
-                .productId("product-12345")
-                .name("Sneaker")
-                .category("Clothing")
-                .subCategory("Footwear")
-                .brand("Puma")
-                .sku(shortUUID())
-                .slug(shortUUID())
-                .price(BigDecimal.TEN)
-                .priceCurrency("USD")
-                .imageUrl("example.com/image/shoe.jpg")
-                .build();
+        return new Product(
+                "product-12345",
+                shortUUID(),
+                "Sneaker",
+                shortUUID(),
+                "Clothing",
+                "Footwear",
+                "Puma",
+                BigDecimal.TEN,
+                "USD",
+                false,
+                null,
+                null,
+                null,
+                null,
+                "example.com/image/shoe.jpg");
     }
 
     private static Context getContext() {
-        return Context.builder()
-                .pageId("pg-123-abc-678")
-                .position(1L)
-                .searchQuery("show me products like...")
-                .source("some source")
-                .referrer("some referrer")
-                .build();
+        return new Context("pg-123-abc-678", 1L, "some source", "some referrer", "show me products like...");
     }
 
     private static String shortUUID() {

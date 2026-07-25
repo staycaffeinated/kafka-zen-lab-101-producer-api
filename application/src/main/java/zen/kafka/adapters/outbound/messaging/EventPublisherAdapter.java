@@ -3,7 +3,9 @@ package zen.kafka.adapters.outbound.messaging;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.json.JsonMapper;
-import zen.kafka.domain.edge.outbound.ClickEventPublisher;
+import zen.kafka.application.port.out.ClickEventPublisher;
+import zen.kafka.application.port.out.MessageBrokerPort;
+import zen.kafka.application.port.out.TopicRouter;
 import zen.kafka.domain.events.ClickEvent;
 
 @Slf4j
@@ -11,10 +13,10 @@ import zen.kafka.domain.events.ClickEvent;
 public class EventPublisherAdapter implements ClickEventPublisher {
 
     private final TopicRouter topicRouter;
-    private final ISendProtocol messageProducer;
+    private final MessageBrokerPort messageProducer;
     private final JsonMapper jsonMapper;
 
-    public EventPublisherAdapter(TopicRouter topicRouter, ISendProtocol messageProducer, JsonMapper jsonMapper) {
+    public EventPublisherAdapter(TopicRouter topicRouter, MessageBrokerPort messageProducer, JsonMapper jsonMapper) {
         this.topicRouter = topicRouter;
         this.messageProducer = messageProducer;
         this.jsonMapper = jsonMapper;
