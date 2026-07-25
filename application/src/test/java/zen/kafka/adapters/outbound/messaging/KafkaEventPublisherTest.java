@@ -1,6 +1,7 @@
 package zen.kafka.adapters.outbound.messaging;
 
 import static org.assertj.core.api.Assertions.assertThat;
+import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.Mockito.*;
 
 import java.util.List;
@@ -140,13 +141,14 @@ class KafkaEventPublisherTest {
         }
 
         @Test
-        void shouldNotThrow_whenDlqWriteAlsoFails() {
+        void shouldThrow_whenDlqWriteAlsoFails() {
             when(topicRouter.dlqTopic()).thenReturn(Schema.Topics.CLICK_EVENT_DLQ);
             when(messageProducer.send(any(), any(), any()))
                     .thenReturn(CompletableFuture.failedFuture(new RuntimeException("primary unavailable")))
                     .thenReturn(CompletableFuture.failedFuture(new RuntimeException("dlq unavailable")));
 
-            publisherUnderTest.publish(getProductViewedEvent());
+            assertThatThrownBy(() -> publisherUnderTest.publish(getProductViewedEvent()))
+                    .isInstanceOf(Exception.class);
 
             verify(messageProducer).send(eq(Schema.Topics.CLICK_EVENT_DLQ), any(), any());
         }

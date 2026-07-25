@@ -11,7 +11,7 @@ import java.util.List;
  * The structure of this class is inspired by some example code from Confluent.
  */
 
-public class /exSchema {
+public class Schema {
 
     public static List<String> allTopics() {
         return List.of(Topics.CLICK_EVENT_RECEIVED, Topics.CLICK_EVENT_DLQ);

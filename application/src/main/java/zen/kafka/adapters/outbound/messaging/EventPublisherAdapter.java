@@ -35,23 +35,13 @@ public class EventPublisherAdapter implements ClickEventPublisher {
     private void doPublish(ClickEvent event) {
         String topic = topicRouter.route(event.getEventType());
         String payload = jsonMapper.writeValueAsString(event);
-        messageProducer
-                .send(topic, event.getPartitionKey(), payload)
-                .thenAccept(v -> log.info("Event published to topic: {}", topic))
-                .exceptionally(ex -> {
-                    log.error("Failed to publish event to topic {}: {}", topic, ex.getMessage(), ex);
-                    messageProducer
-                            .send(topicRouter.dlqTopic(), event.getPartitionKey(), payload)
-                            .whenComplete((v, dlqEx) -> {
-                                if (dlqEx != null) {
-                                    log.error(
-                                            "CRITICAL: DLQ write failed for event {}: {}",
-                                            event.getPartitionKey(),
-                                            dlqEx.getMessage(),
-                                            dlqEx);
-                                }
-                            });
-                    return null;
-                });
+        try {
+            messageProducer.send(topic, event.getPartitionKey(), payload).join();
+            log.info("Event published to topic: {}", topic);
+        } catch (Exception ex) {
+            log.error("Failed to publish to topic {}, routing to DLQ: {}", topic, ex.getMessage());
+            messageProducer.send(topicRouter.dlqTopic(), event.getPartitionKey(), payload).join();
+            log.warn("Event routed to DLQ: {}", topicRouter.dlqTopic());
+        }
     }
 }
