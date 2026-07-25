@@ -24,7 +24,7 @@ import org.springframework.kafka.core.DefaultKafkaConsumerFactory;
 import org.springframework.kafka.test.EmbeddedKafkaBroker;
 import org.springframework.kafka.test.context.EmbeddedKafka;
 import org.springframework.test.context.TestPropertySource;
-import zen.kafka.adapters.outbound.messaging.topology.Schema;
+import zen.kafka.adapters.outbound.messaging.Schema;
 
 @SpringBootTest
 @EmbeddedKafka(

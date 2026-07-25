@@ -3,7 +3,7 @@ package zen.kafka.adapters.outbound.messaging;
 import static org.assertj.core.api.Assertions.assertThat;
 
 import org.junit.jupiter.api.Test;
-import zen.kafka.adapters.outbound.messaging.topology.Schema;
+import zen.kafka.adapters.outbound.messaging.Schema;
 
 class StaticTopicRouterTest {
 

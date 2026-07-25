@@ -13,7 +13,7 @@ import org.mockito.ArgumentCaptor;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import tools.jackson.databind.json.JsonMapper;
-import zen.kafka.adapters.outbound.messaging.topology.Schema;
+import zen.kafka.adapters.outbound.messaging.Schema;
 import zen.kafka.application.port.out.MessageBrokerPort;
 import zen.kafka.application.port.out.TopicRouter;
 import zen.kafka.domain.events.ClickEvent;
