@@ -1,5 +1,7 @@
 package zen.kafka.adapters.inbound.rest;
 
+import static org.assertj.core.api.Assertions.assertThat;
+
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Nested;
 import org.junit.jupiter.api.Test;
@@ -7,8 +9,6 @@ import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.Mock;
 import org.mockito.junit.jupiter.MockitoExtension;
 import zen.kafka.application.port.in.MessageDeliveryUseCase;
-
-import static org.assertj.core.api.Assertions.assertThat;
 
 @ExtendWith(MockitoExtension.class)
 class MessageDeliveryControllerTest {
@@ -31,5 +31,4 @@ class MessageDeliveryControllerTest {
             assertThat(response).isNotNull();
         }
     }
-
 }

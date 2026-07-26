@@ -19,11 +19,12 @@ import zen.kafka.infrastructure.advice.GlobalExceptionHandler;
 
 @WebMvcTest(MessageDeliveryController.class)
 @AutoConfigureMockMvc
-@ContextConfiguration(classes = {
-    MessageDeliveryController.class,
-    GlobalExceptionHandler.class,
-    MessageDeliveryControllerIntegrationTest.TestConfig.class
-})
+@ContextConfiguration(
+        classes = {
+            MessageDeliveryController.class,
+            GlobalExceptionHandler.class,
+            MessageDeliveryControllerIntegrationTest.TestConfig.class
+        })
 @TestPropertySource(properties = "spring.kafka.streams.auto-startup=false")
 class MessageDeliveryControllerIntegrationTest {
 
@@ -40,7 +41,6 @@ class MessageDeliveryControllerIntegrationTest {
 
     @MockitoBean
     MessageDeliveryUseCase messageDeliveryUseCase;
-
 
     @Nested
     class PublishUseCases {
@@ -61,26 +61,27 @@ class MessageDeliveryControllerIntegrationTest {
         void shouldRejectNegativeValue() {
             submitPublishForNSecondsRequest(-1).assertThat().hasStatus4xxClientError();
         }
-
     }
-
 
     // --
     // HELPER METHODS
     // --
 
     protected MvcTestResult submitPublishRequest() {
-        return mockMvcTest.post().uri("/publish")
+        return mockMvcTest
+                .post()
+                .uri("/publish")
                 .accept(MediaType.APPLICATION_JSON, MediaType.APPLICATION_PROBLEM_JSON)
                 .contentType(MediaType.APPLICATION_JSON)
                 .exchange();
     }
 
     protected MvcTestResult submitPublishForNSecondsRequest(int seconds) {
-        return mockMvcTest.post().uri("/publish/for-seconds/{seconds}", seconds)
+        return mockMvcTest
+                .post()
+                .uri("/publish/for-seconds/{seconds}", seconds)
                 .accept(MediaType.APPLICATION_JSON, MediaType.APPLICATION_PROBLEM_JSON)
                 .contentType(MediaType.APPLICATION_JSON)
                 .exchange();
     }
-
 }
