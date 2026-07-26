@@ -8,7 +8,7 @@ public interface ClickEventSupplier {
 
     ClickEvent productViewedEvent();
 
-    List<? extends ClickEvent> sampleOfProductViewedEvent(int count);
+    List<ClickEvent> sampleOfProductViewedEvent(int count);
 
-    List<? extends ClickEvent> sampleOfProductAddedToCartEvent(int count);
+    List<ClickEvent> sampleOfProductAddedToCartEvent(int count);
 }
