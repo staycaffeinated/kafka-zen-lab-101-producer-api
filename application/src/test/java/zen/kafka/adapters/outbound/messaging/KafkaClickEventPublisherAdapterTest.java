@@ -47,7 +47,7 @@ class KafkaClickEventPublisherAdapterTest {
         @Test
         void shouldPublishProductViewedEvent() {
             var event = getProductViewedEvent();
-            publisherUnderTest.publish(event);
+            publisherUnderTest.publish(event).join();
             verify(messageProducer, times(1)).send(eq(Schema.Topics.CLICK_EVENT_RECEIVED), any(), any());
         }
 
@@ -55,7 +55,7 @@ class KafkaClickEventPublisherAdapterTest {
         void shouldPublishProductViewedEventToCorrectTopic() {
             var topicCaptor = ArgumentCaptor.forClass(String.class);
 
-            publisherUnderTest.publish(getProductViewedEvent());
+            publisherUnderTest.publish(getProductViewedEvent()).join();
 
             verify(messageProducer).send(topicCaptor.capture(), any(), any());
             assertThat(topicCaptor.getValue()).isEqualTo(Schema.Topics.CLICK_EVENT_RECEIVED);
@@ -67,7 +67,7 @@ class KafkaClickEventPublisherAdapterTest {
         @Test
         void shouldPublishProductAddedToCartEvent() {
             var event = getProductAddedToCartEvent();
-            publisherUnderTest.publish(event);
+            publisherUnderTest.publish(event).join();
             verify(messageProducer, times(1)).send(eq(Schema.Topics.CLICK_EVENT_RECEIVED), any(), any());
         }
 
@@ -75,7 +75,7 @@ class KafkaClickEventPublisherAdapterTest {
         void shouldPublishProductAddedToCartEventToCorrectTopic() {
             var topicCaptor = ArgumentCaptor.forClass(String.class);
 
-            publisherUnderTest.publish(getProductAddedToCartEvent());
+            publisherUnderTest.publish(getProductAddedToCartEvent()).join();
 
             verify(messageProducer).send(topicCaptor.capture(), any(), any());
             assertThat(topicCaptor.getValue()).isEqualTo(Schema.Topics.CLICK_EVENT_RECEIVED);
@@ -87,7 +87,7 @@ class KafkaClickEventPublisherAdapterTest {
         @Test
         void shouldPublishBatch() {
             var list = List.of(getProductViewedEvent(), getProductViewedEvent());
-            publisherUnderTest.publishBatch(list);
+            publisherUnderTest.publishBatch(list).join();
             verify(messageProducer, times(2)).send(any(), any(), any());
         }
 
@@ -96,7 +96,7 @@ class KafkaClickEventPublisherAdapterTest {
             var topicCaptor = ArgumentCaptor.forClass(String.class);
             var list = List.of(getProductViewedEvent(), getProductAddedToCartEvent());
 
-            publisherUnderTest.publishBatch(list);
+            publisherUnderTest.publishBatch(list).join();
 
             verify(messageProducer, times(2)).send(topicCaptor.capture(), any(), any());
             assertThat(topicCaptor.getAllValues()).hasSize(2).containsOnly(Schema.Topics.CLICK_EVENT_RECEIVED);
@@ -113,7 +113,7 @@ class KafkaClickEventPublisherAdapterTest {
                     .thenReturn(CompletableFuture.failedFuture(new RuntimeException("Kafka unavailable")))
                     .thenReturn(CompletableFuture.completedFuture(null));
 
-            publisherUnderTest.publish(getProductViewedEvent());
+            publisherUnderTest.publish(getProductViewedEvent()).join();
 
             verify(messageProducer).send(eq(Schema.Topics.CLICK_EVENT_DLQ), any(), any());
         }
@@ -127,7 +127,7 @@ class KafkaClickEventPublisherAdapterTest {
                     .thenReturn(CompletableFuture.completedFuture(null));
             var keyCaptor = ArgumentCaptor.forClass(String.class);
 
-            publisherUnderTest.publish(event);
+            publisherUnderTest.publish(event).join();
 
             verify(messageProducer, times(2)).send(any(), keyCaptor.capture(), any());
             assertThat(keyCaptor.getAllValues()).hasSize(2).containsOnly(event.getPartitionKey());
@@ -135,7 +135,7 @@ class KafkaClickEventPublisherAdapterTest {
 
         @Test
         void shouldNotRouteToDlq_whenPublishSucceeds() {
-            publisherUnderTest.publish(getProductViewedEvent());
+            publisherUnderTest.publish(getProductViewedEvent()).join();
 
             verify(messageProducer, never()).send(eq(Schema.Topics.CLICK_EVENT_DLQ), any(), any());
         }
@@ -147,7 +147,7 @@ class KafkaClickEventPublisherAdapterTest {
                     .thenReturn(CompletableFuture.failedFuture(new RuntimeException("primary unavailable")))
                     .thenReturn(CompletableFuture.failedFuture(new RuntimeException("dlq unavailable")));
 
-            assertThatThrownBy(() -> publisherUnderTest.publish(getProductViewedEvent()))
+            assertThatThrownBy(() -> publisherUnderTest.publish(getProductViewedEvent()).join())
                     .isInstanceOf(Exception.class);
 
             verify(messageProducer).send(eq(Schema.Topics.CLICK_EVENT_DLQ), any(), any());

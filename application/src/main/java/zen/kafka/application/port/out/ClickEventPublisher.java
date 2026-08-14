@@ -1,10 +1,11 @@
 package zen.kafka.application.port.out;
 
+import java.util.concurrent.CompletableFuture;
 import zen.kafka.domain.events.ClickEvent;
 
 public interface ClickEventPublisher {
 
-    void publish(ClickEvent event);
+    CompletableFuture<Void> publish(ClickEvent event);
 
-    void publishBatch(Iterable<ClickEvent> events);
+    CompletableFuture<Void> publishBatch(Iterable<ClickEvent> events);
 }

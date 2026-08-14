@@ -1,5 +1,8 @@
 package zen.kafka.adapters.outbound.messaging;
 
+import java.util.List;
+import java.util.concurrent.CompletableFuture;
+import java.util.stream.StreamSupport;
 import lombok.extern.slf4j.Slf4j;
 import org.springframework.stereotype.Component;
 import tools.jackson.databind.json.JsonMapper;
@@ -24,27 +27,40 @@ public class KafkaClickEventPublisherAdapter implements ClickEventPublisher {
     }
 
     @Override
-    public void publish(ClickEvent event) {
-        doPublish(event);
+    public CompletableFuture<Void> publish(ClickEvent event) {
+        return doPublish(event);
     }
 
     @Override
-    public void publishBatch(Iterable<ClickEvent> events) {
-        events.forEach(this::publish);
+    public CompletableFuture<Void> publishBatch(Iterable<ClickEvent> events) {
+        List<CompletableFuture<Void>> futures =
+                StreamSupport.stream(events.spliterator(), false).map(this::doPublish).toList();
+        return CompletableFuture.allOf(futures.toArray(new CompletableFuture[0]));
     }
 
-    private void doPublish(ClickEvent event) {
+    private CompletableFuture<Void> doPublish(ClickEvent event) {
         String topic = topicRouter.route(event.getEventType());
         String payload = jsonMapper.writeValueAsString(event);
-        try {
-            messageProducer.send(topic, event.getPartitionKey(), payload).join();
-            log.info("Event published to topic: {}", topic);
-        } catch (Exception ex) {
-            log.error("Failed to publish to topic {}, routing to DLQ: {}", topic, ex.getMessage());
-            messageProducer
-                    .send(topicRouter.dlqTopic(), event.getPartitionKey(), payload)
-                    .join();
-            log.warn("Event routed to DLQ: {}", topicRouter.dlqTopic());
-        }
+        return messageProducer
+                .send(topic, event.getPartitionKey(), payload)
+                .thenRun(() -> log.info("Event published to topic: {}", topic))
+                .exceptionallyCompose(primaryEx -> {
+                    log.error(
+                            "Failed to publish to topic={}, routing to DLQ. Cause: {}",
+                            topic,
+                            primaryEx.getMessage());
+                    return messageProducer
+                            .send(topicRouter.dlqTopic(), event.getPartitionKey(), payload)
+                            .thenRun(() -> log.warn("Event routed to DLQ: {}", topicRouter.dlqTopic()))
+                            .whenComplete((v, dlqEx) -> {
+                                if (dlqEx != null) {
+                                    dlqEx.addSuppressed(primaryEx);
+                                    log.error(
+                                            "DLQ write also failed for topic={} — event lost",
+                                            topic,
+                                            dlqEx);
+                                }
+                            });
+                });
     }
 }
