@@ -13,16 +13,16 @@ import org.mockito.junit.jupiter.MockitoExtension;
 import org.springframework.kafka.core.KafkaTemplate;
 
 @ExtendWith(MockitoExtension.class)
-class KafkaSendProtocolTest {
+class KafkaMessageBrokerAdapterTest {
 
-    KafkaSendProtocol producerUnderTest;
+    KafkaMessageBrokerAdapter producerUnderTest;
 
     @Mock
     KafkaTemplate<String, String> mockKafkaTemplate;
 
     @BeforeEach
     void setUp() {
-        producerUnderTest = new KafkaSendProtocol(mockKafkaTemplate);
+        producerUnderTest = new KafkaMessageBrokerAdapter(mockKafkaTemplate);
     }
 
     @Test

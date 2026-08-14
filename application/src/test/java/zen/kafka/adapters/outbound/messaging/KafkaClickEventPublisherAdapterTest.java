@@ -22,7 +22,7 @@ import zen.kafka.domain.events.ProductAddedToCartEvent;
 import zen.kafka.domain.events.ProductViewedEvent;
 
 @ExtendWith(MockitoExtension.class)
-class KafkaEventPublisherTest {
+class KafkaClickEventPublisherAdapterTest {
 
     @Mock
     TopicRouter topicRouter;
@@ -32,14 +32,14 @@ class KafkaEventPublisherTest {
 
     JsonMapper jsonMapper = JsonMapper.builder().build();
 
-    EventPublisherAdapter publisherUnderTest;
+    KafkaClickEventPublisherAdapter publisherUnderTest;
 
     @BeforeEach
     void setUp() {
         when(topicRouter.route(any())).thenReturn(Schema.Topics.CLICK_EVENT_RECEIVED);
         when(messageProducer.send(any(), any(), any())).thenReturn(CompletableFuture.completedFuture(null));
 
-        publisherUnderTest = new EventPublisherAdapter(topicRouter, messageProducer, jsonMapper);
+        publisherUnderTest = new KafkaClickEventPublisherAdapter(topicRouter, messageProducer, jsonMapper);
     }
 
     @Nested

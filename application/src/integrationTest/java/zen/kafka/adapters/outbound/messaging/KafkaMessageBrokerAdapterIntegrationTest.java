@@ -35,12 +35,12 @@ import zen.kafka.adapters.outbound.messaging.topology.Schema;
             "spring.kafka.bootstrap-servers=${spring.embedded.kafka.brokers}",
             "spring.kafka.producer.bootstrap-servers=${spring.embedded.kafka.brokers}"
         })
-class KafkaSendProtocolIntegrationTest {
+class KafkaMessageBrokerAdapterIntegrationTest {
 
     private static final Duration CONSUMER_TIMEOUT = Duration.ofSeconds(5);
 
     @Autowired
-    KafkaSendProtocol producerUnderTest;
+    KafkaMessageBrokerAdapter producerUnderTest;
 
     @Autowired
     EmbeddedKafkaBroker broker;

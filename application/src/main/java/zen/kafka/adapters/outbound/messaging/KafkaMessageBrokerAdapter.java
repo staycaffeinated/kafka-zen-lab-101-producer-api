@@ -11,7 +11,7 @@ import zen.kafka.application.port.out.MessageBrokerPort;
 @Slf4j
 @Component
 @RequiredArgsConstructor
-public class KafkaSendProtocol implements MessageBrokerPort {
+public class KafkaMessageBrokerAdapter implements MessageBrokerPort {
 
     private final KafkaTemplate<@NonNull String, @NonNull String> kafkaTemplate;
 

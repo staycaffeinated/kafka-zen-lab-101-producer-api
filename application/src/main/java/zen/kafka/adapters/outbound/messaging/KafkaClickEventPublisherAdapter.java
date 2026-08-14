@@ -10,13 +10,14 @@ import zen.kafka.domain.events.ClickEvent;
 
 @Slf4j
 @Component
-public class EventPublisherAdapter implements ClickEventPublisher {
+public class KafkaClickEventPublisherAdapter implements ClickEventPublisher {
 
     private final TopicRouter topicRouter;
     private final MessageBrokerPort messageProducer;
     private final JsonMapper jsonMapper;
 
-    public EventPublisherAdapter(TopicRouter topicRouter, MessageBrokerPort messageProducer, JsonMapper jsonMapper) {
+    public KafkaClickEventPublisherAdapter(
+            TopicRouter topicRouter, MessageBrokerPort messageProducer, JsonMapper jsonMapper) {
         this.topicRouter = topicRouter;
         this.messageProducer = messageProducer;
         this.jsonMapper = jsonMapper;
