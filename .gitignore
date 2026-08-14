@@ -188,3 +188,7 @@ gradle-app.setting
 
 # End of https://www.toptal.com/developers/gitignore/api/intellij,gradle,java,kotlin
 
+### macOS ###
+.DS_Store
+**/.DS_Store
+
